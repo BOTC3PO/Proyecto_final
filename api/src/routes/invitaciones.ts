@@ -13,6 +13,7 @@ import { requireUser } from "../lib/user-auth";
 import { hasRole } from "../lib/roles";
 import { recordAuditLog } from "../lib/audit-log";
 import { sincronizarMembresia } from "../lib/memberships";
+import { esDirectivoPrincipal } from "../lib/escuela-verificacion";
 import { aprobadorPara, puedeInvitar, ROLES_INVITABLES, type Aprobador } from "../lib/invitaciones";
 import type { MembershipRole } from "../lib/membership-roles";
 
@@ -37,16 +38,11 @@ const puedeResolver = async (
     case "directivo":
       if (hasRole(actor, "ADMIN")) return true;
       return hasRole(actor, "DIRECTIVO") && actor?.schoolId === fila.escuelaId;
-    case "directivo_principal": {
-      if (hasRole(actor, "ADMIN")) return true;
-      const escuela = await prisma.escuela.findFirst({ where: { id: fila.escuelaId } });
-      // Escuelas anteriores al flujo de alta no tienen principal: cualquier
-      // directivo de esa escuela conserva lo que ya podía hacer.
-      if (!escuela?.directivoPrincipalId) {
-        return hasRole(actor, "DIRECTIVO") && actor?.schoolId === fila.escuelaId;
-      }
-      return escuela.directivoPrincipalId === actorId;
-    }
+    case "directivo_principal":
+      // Mismo criterio que el resto de las acciones del principal (incluida la salida para escuelas sin
+      // principal): hace falta seguir siendo directivo de esa escuela. Antes alcanzaba con figurar en
+      // `escuelas.directivoPrincipalId`, que no se borra al dar de baja la membresía.
+      return esDirectivoPrincipal({ id: actorId, roles: rolesDe(actor) }, fila.escuelaId);
     case "admin_principal": {
       const doc = await prisma.usuario.findFirst({ where: { id: actorId } });
       return doc?.esAdminPrincipal === true;
@@ -196,11 +192,21 @@ invitaciones.post("/api/invitaciones/:id/responder", requireUser, async (req, re
   });
   if (tomada.count === 0) return res.status(409).json({ error: "ya fue resuelta" });
   if (aceptar) {
-    await sincronizarMembresia({
-      usuarioId: fila.destinatario,
-      escuelaId: fila.escuelaId,
-      rolUsuario: fila.rol === "STUDENT" ? "USER" : fila.rol
-    });
+    try {
+      await sincronizarMembresia({
+        usuarioId: fila.destinatario,
+        escuelaId: fila.escuelaId,
+        rolUsuario: fila.rol === "STUDENT" ? "USER" : fila.rol
+      });
+    } catch {
+      // La membresía de ese rol fue revocada (no se reactiva por esta vía): la invitación vuelve a quedar
+      // pendiente en vez de figurar aceptada sin membresía.
+      await prisma.invitacionRol.updateMany({
+        where: { id: fila.id, estado: "aceptada" },
+        data: { estado: "pendiente", resueltoPor: null, motivo: null, updatedAt: now() }
+      });
+      return res.status(409).json({ error: "esa persona tiene ese rol dado de baja en la escuela", code: "MEMBRESIA_REVOCADA" });
+    }
   }
   await recordAuditLog({
     actorId,
