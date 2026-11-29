@@ -560,7 +560,7 @@ export default function ModuloDetail() {
 
   if (status === "loading") {
     return (
-      <main className="min-h-screen bg-[var(--c-bg)] p-6">
+      <div className="page-main min-h-screen bg-[var(--c-bg)] p-6">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center gap-3 rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-8 shadow-sm">
             <svg className="h-5 w-5 animate-spin text-[var(--c-primary)]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -570,13 +570,13 @@ export default function ModuloDetail() {
             <span className="text-sm font-medium text-[var(--c-muted)]">{t("moduloDetail.cargandoModulo")}</span>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (status === "error") {
     return (
-      <main className="min-h-screen bg-[var(--c-bg)] p-6">
+      <div className="page-main min-h-screen bg-[var(--c-bg)] p-6">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-start gap-3 rounded-xl border border-[var(--c-danger)]/30 bg-[var(--c-danger-soft)] p-6 shadow-sm">
             <svg className="mt-0.5 h-5 w-5 shrink-0 text-[var(--c-danger)]" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
@@ -590,13 +590,13 @@ export default function ModuloDetail() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (!module) {
     return (
-      <main className="min-h-screen bg-[var(--c-bg)] p-6">
+      <div className="page-main min-h-screen bg-[var(--c-bg)] p-6">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center gap-3 rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-8 shadow-sm">
             <svg className="h-5 w-5 text-[var(--c-muted)]" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
@@ -605,7 +605,7 @@ export default function ModuloDetail() {
             <span className="text-sm text-[var(--c-muted)]">{t("moduloDetail.noSeEncontroInformacionDel")}</span>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -626,7 +626,7 @@ export default function ModuloDetail() {
     : t("moduloEditor.sinCategoria");
 
   return (
-    <main className="min-h-screen bg-[var(--c-bg)] pb-12">
+    <div className="page-main min-h-screen bg-[var(--c-bg)] pb-12">
       {/* Franja superior — único lugar donde el tipo de módulo tiñe el
           fondo; el resto de la página queda en --c-bg liso (rediseño). */}
       <div className={`h-1.5 ${palette.stripe}`} />
@@ -1332,6 +1332,6 @@ export default function ModuloDetail() {
           </div>
         </aside>
       )}
-    </main>
+    </div>
   );
 }

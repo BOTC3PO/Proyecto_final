@@ -822,7 +822,7 @@ export default function QuizAttempt() {
   // ── Loading state ────────────────────────────────────────────────────────
   if (status === "loading") {
     return (
-      <main style={{
+      <div className="page-main" style={{
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -838,7 +838,7 @@ export default function QuizAttempt() {
           <Spinner size="lg" label="Cargando intento" />
           <p style={{ fontSize: "var(--text-sm)", color: "var(--c-muted)" }}>{t("intentoDetalle.cargandoIntento")}</p>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -1120,7 +1120,7 @@ export default function QuizAttempt() {
   // ── Error state ──────────────────────────────────────────────────────────
   if (status === "error") {
     return (
-      <main style={{
+      <div className="page-main" style={{
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -1138,13 +1138,13 @@ export default function QuizAttempt() {
             <Button variant="ghost" size="sm" onClick={() => navigate(-1)}>{t("comun.volver")}</Button>
           </div>
         </Card>
-      </main>
+      </div>
     );
   }
 
   if (!attempt) {
     return (
-      <main style={{
+      <div className="page-main" style={{
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -1152,7 +1152,7 @@ export default function QuizAttempt() {
         background: "var(--c-bg)",
       }}>
         <p style={{ fontSize: "var(--text-sm)", color: "var(--c-muted)" }}>{t("quizAttempt.noSeEncontroElIntento")}</p>
-      </main>
+      </div>
     );
   }
 
@@ -1164,7 +1164,7 @@ export default function QuizAttempt() {
   // ── Fullscreen gate ──────────────────────────────────────────────────────
   if (!hasStarted) {
     return (
-      <main style={{
+      <div className="page-main" style={{
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -1241,7 +1241,7 @@ export default function QuizAttempt() {
             </div>
           </div>
         </Card>
-      </main>
+      </div>
     );
   }
 
@@ -1249,7 +1249,7 @@ export default function QuizAttempt() {
   return (
     <>
       {aviso}
-    <main
+    <div className="page-main"
       style={{
         minHeight: "100vh",
         background: "var(--c-bg)",
@@ -1768,7 +1768,7 @@ export default function QuizAttempt() {
           )}
         </div>
       </div>
-    </main>
+    </div>
     </>
   );
 }

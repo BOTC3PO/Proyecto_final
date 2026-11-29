@@ -80,7 +80,7 @@ export default function ProfesorIntentoDetalle() {
 
   if (status === "loading") {
     return (
-      <main style={{
+      <div className="page-main" style={{
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -96,13 +96,13 @@ export default function ProfesorIntentoDetalle() {
           <Spinner size="lg" label="Cargando intento" />
           <p style={{ fontSize: "var(--text-sm)", color: "var(--c-muted)" }}>{t("intentoDetalle.cargandoIntento")}</p>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (status === "error" || !attempt) {
     return (
-      <main style={{
+      <div className="page-main" style={{
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -130,7 +130,7 @@ export default function ProfesorIntentoDetalle() {
             </Link>
           </div>
         </Card>
-      </main>
+      </div>
     );
   }
 
@@ -156,7 +156,7 @@ export default function ProfesorIntentoDetalle() {
   ];
 
   return (
-    <main
+    <div className="page-main"
       style={{
         minHeight: "100vh",
         background: "var(--c-bg)",
@@ -263,6 +263,6 @@ export default function ProfesorIntentoDetalle() {
           </p>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

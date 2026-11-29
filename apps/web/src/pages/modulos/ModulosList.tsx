@@ -233,7 +233,7 @@ export default function ModulosList() {
   ];
 
   return (
-    <main
+    <div className="page-main"
       style={{
         minHeight: "100vh",
         background: "var(--c-bg)",
@@ -674,6 +674,6 @@ export default function ModulosList() {
           />
         )}
       </div>
-    </main>
+    </div>
   );
 }

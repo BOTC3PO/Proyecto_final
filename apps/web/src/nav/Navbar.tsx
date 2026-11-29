@@ -139,7 +139,6 @@ function PublicNavLink({
       style={({ isActive }) => ({
         display: block ? "block" : "inline-flex",
         alignItems: "center",
-        textDecoration: "none",
         fontFamily: "var(--font-sans)",
         fontSize: "var(--text-sm)",
         fontWeight: "var(--fw-medium)",
@@ -148,11 +147,12 @@ function PublicNavLink({
         borderRadius: "var(--r-md)",
         // La barra pública tiene fondo azul fijo: el texto va en blanco fijo (con la variable del tema, en
         // «Tiza» quedaba gris oscuro sobre azul).
-        color: isActive || hovered ? "#ffffff" : "color-mix(in srgb, #ffffff 82%, transparent)",
-        background:
-          block && (isActive || hovered)
-            ? "color-mix(in srgb, #ffffff 12%, transparent)"
-            : "transparent",
+        // Blanco pleno siempre: el 82 % daba 4:1 sobre el azul (WCAG AA pide 4,5:1). El activo se distingue
+        // por el subrayado.
+        color: "#ffffff",
+        textDecoration: isActive ? "underline" : "none",
+        textUnderlineOffset: "4px",
+        background: isActive || hovered ? "color-mix(in srgb, #ffffff 12%, transparent)" : "transparent",
         transition: "color 120ms ease, background-color 120ms ease",
       })}
     >

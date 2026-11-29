@@ -115,7 +115,7 @@ export default function BookReaderOverlay({ bookId, title, onClose }: Props) {
         </button>
       </header>
 
-      <main className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto">
         {status === "loading" && (
           <div className="flex items-center justify-center h-full">
             <p className="text-sm text-[var(--c-muted)]">Cargando libro…</p>
@@ -137,7 +137,7 @@ export default function BookReaderOverlay({ bookId, title, onClose }: Props) {
         )}
 
         {status === "ready" && book ? <BookReader book={book} /> : null}
-      </main>
+      </div>
     </div>
   );
 }

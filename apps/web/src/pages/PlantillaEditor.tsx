@@ -433,16 +433,16 @@ export default function PlantillaEditor() {
 
   if (loadStatus === "loading") {
     return (
-      <main className="min-h-screen flex items-center justify-center">
+      <div className="page-main min-h-screen flex items-center justify-center">
         <p className="text-sm text-[var(--c-muted,#64748b)] animate-pulse">{t("plantillaEditor.cargandoPlantilla")}</p>
-      </main>
+      </div>
     );
   }
   if (loadStatus === "error") {
     return (
-      <main className="min-h-screen flex items-center justify-center">
+      <div className="page-main min-h-screen flex items-center justify-center">
         <p role="alert" className="text-sm text-[var(--c-danger)]">{t("plantillaEditor.noSePudoCargarLa")}</p>
-      </main>
+      </div>
     );
   }
 

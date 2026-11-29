@@ -301,7 +301,7 @@
    WO-V1: paleta exacta del prototipo mapeada a --c-*.
    Como el sistema de acentos (data-accent) sobreescribe
    --c-primary/--c-accent/--c-accent-soft, el --c-accent de
-   acá es el default "azul" (#2f6df6) que data-accent="azul"
+   acá es el default "azul" (#2b68f0) que data-accent="azul"
    también fija. Coherente por construcción.
    ═══════════════════════════════════════════════════════════ */
 
@@ -312,8 +312,8 @@
   --c-border:   #e4e8ef;   /* border                        */
   --c-text:     #191d24;   /* fg                            */
   --c-muted:    #5a6473;   /* fg-2                          */
-  --c-primary:  #2f6df6;   /* accent (azul, default)        */
-  --c-accent:   #2f6df6;   /* accent (azul, default)        */
+  --c-primary:  #2b68f0;   /* accent (azul, default)        */
+  --c-accent:   #2b68f0;   /* accent (azul, default)        */
   --c-success:  #16a34a;
   --c-warning:  #d97706;
   --c-danger:   #dc2626;
@@ -333,10 +333,10 @@
   --c-text-3:       #98a2b2;   /* fg-3 del prototipo           */
   --c-text-on-dark: #faf9f6;
   --c-border-strong:#c9d0db;
-  --c-focus-ring:   #2f6df6;
+  --c-focus-ring:   #2b68f0;
 
   /* acento (azul default) */
-  --c-accent-soft:  #2f6df61f;  /* accent @ 12% — accent-weak   */
+  --c-accent-soft:  #2b68f01f;  /* accent @ 12% — accent-weak   */
   --c-accent-fg:    #ffffff;    /* accent-fg                    */
 
   /* estados + soft + info */
@@ -420,10 +420,12 @@
    Bosque, Vibrante, etc. mostraban azul en vez de su color de tema).
    ═══════════════════════════════════════════════════════════ */
 
+/* Acentos ajustados para que el texto claro de los botones cumpla WCAG AA (≥4,5:1): azul #2f6df6→#2b68f0,
+   naranja #e0532f→#c8461f, verde #0e9f6e→#047857. */
 [data-accent="azul"] {
-  --c-primary:     #2f6df6;
-  --c-accent:      #2f6df6;
-  --c-accent-soft: #2f6df61f;   /* 12% sobre el accent            */
+  --c-primary:     #2b68f0;
+  --c-accent:      #2b68f0;
+  --c-accent-soft: #2b68f01f;   /* 12% sobre el accent            */
   --c-accent-fg:   #ffffff;
 }
 
@@ -442,16 +444,16 @@
 }
 
 [data-accent="naranja"] {
-  --c-primary:     #e0532f;
-  --c-accent:      #e0532f;
-  --c-accent-soft: #e0532f1f;
+  --c-primary:     #c8461f;
+  --c-accent:      #c8461f;
+  --c-accent-soft: #c8461f1f;
   --c-accent-fg:   #ffffff;
 }
 
 [data-accent="verde"] {
-  --c-primary:     #0e9f6e;
-  --c-accent:      #0e9f6e;
-  --c-accent-soft: #0e9f6e1f;
+  --c-primary:     #047857;
+  --c-accent:      #047857;
+  --c-accent-soft: #0478571f;
   --c-accent-fg:   #ffffff;
 }
 
@@ -896,7 +898,7 @@
   50%, 100% { opacity: 0; }
 }
 [data-theme="papel-digital"] .layout-root,
-[data-theme="papel-digital"] .layout-root main,
+[data-theme="papel-digital"] .layout-root :is(main, .page-main),
 [data-theme="papel-digital"] .page-root {
   background: transparent !important;
 }
@@ -1040,7 +1042,7 @@
 }
 
 [data-theme="vb2"] .layout-root,
-[data-theme="vb2"] .layout-root main,
+[data-theme="vb2"] .layout-root :is(main, .page-main),
 [data-theme="vb2"] .page-root {
   background: transparent !important;
 }
@@ -1503,14 +1505,14 @@
   background: transparent !important;
 }
 
-[data-theme="galaxy"] .layout-root main,
-[data-theme="sunset"] .layout-root main,
-[data-theme="ocean"] .layout-root main,
-[data-theme="candy"] .layout-root main,
-[data-theme="neon"] .layout-root main,
-[data-theme="aurora-boreal"] .layout-root main,
-[data-theme="cosmos"] .layout-root main,
-[data-theme="magma"] .layout-root main {
+[data-theme="galaxy"] .layout-root :is(main, .page-main),
+[data-theme="sunset"] .layout-root :is(main, .page-main),
+[data-theme="ocean"] .layout-root :is(main, .page-main),
+[data-theme="candy"] .layout-root :is(main, .page-main),
+[data-theme="neon"] .layout-root :is(main, .page-main),
+[data-theme="aurora-boreal"] .layout-root :is(main, .page-main),
+[data-theme="cosmos"] .layout-root :is(main, .page-main),
+[data-theme="magma"] .layout-root :is(main, .page-main) {
   background: transparent !important;
 }
 
@@ -1744,7 +1746,7 @@
 }
 
 [data-theme="dorado"] .layout-root,
-[data-theme="dorado"] .layout-root main,
+[data-theme="dorado"] .layout-root :is(main, .page-main),
 [data-theme="dorado"] .page-root {
   background: transparent !important;
 }
@@ -1845,7 +1847,7 @@
 }
 
 [data-theme="supernova"] .layout-root,
-[data-theme="supernova"] .layout-root main,
+[data-theme="supernova"] .layout-root :is(main, .page-main),
 [data-theme="supernova"] .page-root {
   background: transparent !important;
 }
@@ -1973,7 +1975,7 @@
 }
 
 [data-theme="retro"] .layout-root,
-[data-theme="retro"] .layout-root main,
+[data-theme="retro"] .layout-root :is(main, .page-main),
 [data-theme="retro"] .page-root {
   background: transparent !important;
 }
@@ -2079,7 +2081,7 @@
 }
 
 [data-theme="argentina"] .layout-root,
-[data-theme="argentina"] .layout-root main,
+[data-theme="argentina"] .layout-root :is(main, .page-main),
 [data-theme="argentina"] .page-root {
   background: transparent !important;
 }

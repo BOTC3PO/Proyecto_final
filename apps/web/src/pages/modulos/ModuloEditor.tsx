@@ -730,7 +730,7 @@ export default function ModuloEditor() {
         </div>
       ) : null}
 
-      <main className="flex-1 bg-[var(--c-bg)] min-h-screen">
+      <div className="page-main flex-1 bg-[var(--c-bg)] min-h-screen">
         <header className="vb-page-bar" role="banner">
           <nav className="crumb" aria-label={t("plantillaEditor.migasDePan")}>
             <Link to="/modulos" className="hover:text-[var(--c-text)]">{t("nav.modulos")}</Link>
@@ -2222,7 +2222,7 @@ export default function ModuloEditor() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

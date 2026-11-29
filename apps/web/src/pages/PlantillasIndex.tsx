@@ -230,8 +230,8 @@ export default function PlantillasIndex({ mode = "mias" }: PlantillasIndexProps)
   return (
     // `text-[var(--c-text)]`: sin esto el <h1> —que no declara color— heredaba
     // el del ancestro (oscuro) y en los temas oscuros quedaba negro sobre negro.
-    <main
-      className="min-h-screen bg-[var(--c-bg,#f8fafc)] p-6 text-[var(--c-text)]"
+    <div
+      className="page-main min-h-screen bg-[var(--c-bg,#f8fafc)] p-6 text-[var(--c-text)]"
       data-testid="plantillas-index"
     >
       <div className="mx-auto max-w-6xl space-y-4">
@@ -334,6 +334,6 @@ export default function PlantillasIndex({ mode = "mias" }: PlantillasIndexProps)
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

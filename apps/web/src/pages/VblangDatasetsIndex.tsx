@@ -355,8 +355,8 @@ export default function VblangDatasetsIndex({
   };
 
   return (
-    <main
-      className="min-h-screen bg-[var(--c-bg,#f8fafc)] p-6"
+    <div
+      className="page-main min-h-screen bg-[var(--c-bg,#f8fafc)] p-6"
       data-testid="datasets-index"
     >
       <div className="mx-auto max-w-6xl space-y-4">
@@ -463,6 +463,6 @@ export default function VblangDatasetsIndex({
           }}
         />
       )}
-    </main>
+    </div>
   );
 }
