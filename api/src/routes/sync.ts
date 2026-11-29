@@ -103,7 +103,8 @@ sync.post("/api/sync/push", requireUser, async (req, res) => {
             where: { usuarioId: userId, moduloId },
           });
 
-          if ((existing as any)?.status === "completado" && status !== "completado") {
+          // «completado» lo decide la corrección en el servidor, no lo que manda el dispositivo (auditoría 11/2026).
+          if (status === "completado" || ((existing as any)?.status === "completado" && status !== "completado")) {
             // Conflicto — registrar y mantener server
             await prisma.syncConflicto.create({
               data: {

@@ -1,3 +1,4 @@
+import { cargarMapaDependencias } from "../lib/mapa-dependencias";
 import { randomInt } from "node:crypto";
 import express, { Router } from "express";
 import { prisma } from "../lib/prisma";
@@ -1299,14 +1300,7 @@ aulas.get(
       // módulo de acá); las aristas dibujadas, en cambio, sólo conectan
       // nodos que están en este mapa (no se puede dibujar una arista a
       // un módulo que no se ve).
-      const allDependenciesById = new Map(
-        (
-          await prisma.modulo.findMany({
-            where: { dependencies: { not: null } },
-            select: { id: true, dependencies: true },
-          })
-        ).map((m) => [m.id, parseModuleDependencies(m.dependencies)])
-      );
+      const allDependenciesById = await cargarMapaDependencias();
 
       const moduloIdSet = new Set(moduloIds);
       const links: { id: string; sourceId: string; targetId: string }[] = [];

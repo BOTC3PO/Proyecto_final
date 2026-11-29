@@ -1,3 +1,4 @@
+import { cargarMapaDependencias } from "../lib/mapa-dependencias";
 import express, { Router } from "express";
 import { randomInt, randomUUID } from "crypto";
 import { prisma } from "../lib/prisma";
@@ -2259,14 +2260,7 @@ export async function dependenciasFaltantes(userId: string, moduloId: string): P
   const completedModuleIds = new Set(completedRows.map((r) => r.moduloId));
   // FIX-DEPENDENCIAS-UNLOCKS — un "unlocks" declarado desde CUALQUIER otro módulo puede bloquear a éste; hace
   // falta el universo completo de dependencias (no sólo las propias) para saberlo.
-  const allDependenciesById = new Map(
-    (
-      await prisma.modulo.findMany({
-        where: { dependencies: { not: null } },
-        select: { id: true, dependencies: true }
-      })
-    ).map((m) => [m.id, parseModuleDependencies(m.dependencies)])
-  );
+  const allDependenciesById = await cargarMapaDependencias();
   const { isLocked, missingDependencyIds } = computeModuleLock(
     moduloId,
     parseModuleDependencies(moduleForLock.dependencies),

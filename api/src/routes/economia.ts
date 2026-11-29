@@ -1349,7 +1349,10 @@ economia.get("/api/economia/modulos", async (req, res) => {
 
 economia.put("/api/economia/modulos/:moduloId", ...bodyLimitMB(ENV.MAX_PAGE_MB), async (req, res) => {
   try {
-    // Solo el ADMIN, o el personal de la escuela dueña del módulo / su autor.
+    // Solo el ADMIN, o el personal de la escuela dueña del módulo / su autor. Los módulos macro (inflación,
+    // deflación, hiperinflación) son interruptores de toda la plataforma: solo el ADMIN.
+    const esMacro = (Object.values(MACRO_MODULOS) as string[]).includes(String(req.params.moduloId));
+    if (esMacro && !hasRole(actorDe(req) as never, "ADMIN")) return res.status(403).json({ error: "forbidden" });
     if (!hasRole(actorDe(req) as never, "ADMIN")) {
       const modulo = isStaffRole(actorDe(req))
         ? await prisma.modulo.findFirst({ where: { id: String(req.params.moduloId), isDeleted: { not: true } } })
