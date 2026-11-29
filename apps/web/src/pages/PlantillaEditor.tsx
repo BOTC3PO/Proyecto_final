@@ -527,7 +527,7 @@ export default function PlantillaEditor() {
               data-testid="vblang-modo-codigo"
               className={`px-3 py-1 ${
                 modo === "codigo"
-                  ? "bg-[var(--c-primary)] text-white"
+                  ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                   : "text-[var(--c-text)]"
               }`}
             >{t("plantillaEditor.codigo")}</button>
@@ -542,7 +542,7 @@ export default function PlantillaEditor() {
               data-testid="vblang-modo-visual"
               className={`px-3 py-1 ${
                 modo === "visual"
-                  ? "bg-[var(--c-primary)] text-white"
+                  ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                   : "text-[var(--c-text)]"
               }`}
             >{t("plantillaEditor.formulario")}</button>

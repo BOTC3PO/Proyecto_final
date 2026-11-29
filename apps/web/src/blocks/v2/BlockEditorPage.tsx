@@ -462,7 +462,7 @@ function AddBlockBetween({ onAdd }: { onAdd: (type: Block["type"]) => void }) {
           aria-label="Agregar bloque aquí"
           aria-haspopup="menu"
           aria-expanded={showMenu}
-          className="w-6 h-6 rounded-full bg-[var(--c-surface)] border-2 border-[var(--c-primary)] text-[var(--c-primary)] text-sm font-bold leading-none opacity-0 group-hover/add:opacity-100 hover:bg-[var(--c-primary)] hover:text-white transition-all motion-reduce:transition-none flex items-center justify-center focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-focus-ring)]"
+          className="w-6 h-6 rounded-full bg-[var(--c-surface)] border-2 border-[var(--c-primary)] text-[var(--c-primary)] text-sm font-bold leading-none opacity-0 group-hover/add:opacity-100 hover:bg-[var(--c-primary)] hover:text-[var(--c-on-primary)] transition-all motion-reduce:transition-none flex items-center justify-center focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-focus-ring)]"
           onClick={(e) => {
             e.stopPropagation();
             setShowMenu((v) => !v);

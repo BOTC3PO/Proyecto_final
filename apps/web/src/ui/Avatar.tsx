@@ -27,7 +27,7 @@ const SIZES: Record<AvatarSize, { box: string; fontSize: string }> = {
 };
 
 const TONES: Record<AvatarTone, CSSProperties> = {
-  primary: { background: "var(--c-primary)", color: "var(--c-text-on-dark)" },
+  primary: { background: "var(--c-primary)", color: "var(--c-on-primary)" },
   neutral: { background: "var(--c-surface-3)", color: "var(--c-text)" },
 };
 

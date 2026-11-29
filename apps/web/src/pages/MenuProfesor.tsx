@@ -706,7 +706,7 @@ export default function MenuProfesor() {
                     <p className="text-xs text-[var(--c-muted)] mb-2">{t('menuProfesor.todaviaNoCreasteModulos')}</p>
                     <Link
                       to="/modulos/crear"
-                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
                     >
                       {t('menuProfesor.crearPrimerModulo')}
                     </Link>
@@ -750,7 +750,7 @@ export default function MenuProfesor() {
                         </p>
                         <Link
                           to="/modulos/crear"
-                          className="inline-flex items-center gap-1 rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90"
                         >
                           {t('menuProfesor.crearModulo')}
                         </Link>
@@ -942,7 +942,7 @@ export default function MenuProfesor() {
             {/* Crear módulo CTA */}
             <Link
               to="/modulos/crear"
-              className="block w-full text-center rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+              className="block w-full text-center rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
             >
               {t('menuProfesor.crearModulo')}
             </Link>

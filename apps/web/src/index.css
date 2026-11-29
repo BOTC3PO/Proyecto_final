@@ -45,6 +45,9 @@
 
 /* ── Tokens derivados de a11y (mismo en todos los temas) ── */
 :root {
+  /* Texto sobre un fondo de acento (botones primarios, ítem activo). En los temas claros el acento es
+     oscuro y el texto claro; en los oscuros el acento es claro/pastel y el texto va oscuro (ver abajo). */
+  --c-on-primary: var(--c-text-on-dark, #ffffff);
   /* Texto terciario para hints, no usar para texto crítico */
   --c-text-3: color-mix(in srgb, var(--c-muted) 75%, transparent);
 
@@ -215,7 +218,7 @@
   --c-border:   #2a2a4a;
   --c-text:     #e8e8ff;
   --c-muted:    #8888bb;
-  --c-primary:  #7c6fcd;
+  --c-primary:  #a39adc;
   --c-accent:   #5b8dee;
   --c-success:  #34d399;
   --c-warning:  #fbbf24;
@@ -506,7 +509,7 @@
   --c-border:  #22222f;
   --c-text:    #e8e8f0;
   --c-muted:   #6666aa;
-  --c-primary: #7b68ee;
+  --c-primary: #9c8ef2;
   --c-accent:  #9f7aea;
   --c-success: #48bb78;
   --c-warning: #ecc94b;
@@ -910,7 +913,7 @@
   --c-border:  #1e2140;
   --c-text:    #e8eaf6;
   --c-muted:   #8b8fa8;
-  --c-primary: #6c63ff;
+  --c-primary: #9892ff;
   --c-accent:  #4a6cf7;
   --c-success: #00d4a0;
   --c-warning: #ffb547;
@@ -1061,7 +1064,7 @@
 [data-theme="galaxy"] {
   --c-bg: #0a0a1a; --c-surface: #0f0f2a; --c-border: #1e1e4a;
   --c-text: #e0e0ff; --c-muted: #9090cc;
-  --c-primary: #8b5cf6; --c-accent: #06b6d4;
+  --c-primary: #a885f8; --c-accent: #06b6d4;
   --c-success: #34d399; --c-warning: #fbbf24; --c-danger: #f87171;
   --c-nav-bg: #050510; --c-nav-text: #e0e0ff;
 }
@@ -3097,3 +3100,28 @@ button.icon-btn,
 .vb-md th { background: color-mix(in srgb, var(--c-border) 45%, transparent); font-weight: 600; }
 .vb-md hr { border: 0; border-top: 1px solid var(--c-border); margin: 1.2em 0; }
 .vb-md .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+
+/* Temas oscuros: el acento es claro o pastel, así que el texto encima va oscuro (WCAG AA ≥ 4,5:1). */
+[data-theme="nocturno"],
+[data-theme="nocturno-vb"],
+[data-theme="tiza-dark"],
+[data-theme="obsidian"],
+[data-theme="carbon"],
+[data-theme="lava"],
+[data-theme="dusk"],
+[data-theme="pizarra"],
+[data-theme="papel-digital"],
+[data-theme="vb2"],
+[data-theme="galaxy"],
+[data-theme="sunset"],
+[data-theme="ocean"],
+[data-theme="neon"],
+[data-theme="aurora-boreal"],
+[data-theme="cosmos"],
+[data-theme="magma"],
+[data-theme="admin"],
+[data-theme="dorado"],
+[data-theme="supernova"],
+[data-theme="retro"] {
+  --c-on-primary: var(--c-surface);
+}

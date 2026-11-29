@@ -699,7 +699,7 @@ export default function ModuloDetail() {
               title={modoFoco ? t("moduloDetail.salirDelModoFocoEsc") : t("moduloDetail.modoFocoSoloLaTeoria")}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors flex items-center gap-2 ${
                 modoFoco
-                  ? "bg-[var(--c-primary)] text-white hover:opacity-90"
+                  ? "bg-[var(--c-primary)] text-[var(--c-on-primary)] hover:opacity-90"
                   : "bg-[var(--c-surface)] border border-[var(--c-border)] text-[var(--c-text)] hover:bg-[var(--c-surface-2)]"
               }`}
             >
@@ -1075,7 +1075,7 @@ export default function ModuloDetail() {
                       ) : (
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--c-primary)] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--c-primary)] px-4 py-2 text-xs font-semibold text-[var(--c-on-primary)] shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
                         onClick={() => {
                           // PLAN-D §1 — reanudar NO pasa por POST /api/quiz-attempts
                           // (crearía un intento nuevo y abandonaría el en curso);

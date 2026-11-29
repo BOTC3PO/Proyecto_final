@@ -6,13 +6,14 @@
  */
 import { API_BASE_URL, getAuthToken } from "./api"
 
-export type UploadKind = "audio" | "video" | "pdf" | "image"
+export type UploadKind = "audio" | "video" | "pdf" | "image" | "subtitulos"
 
 const MIME_BY_KIND: Record<UploadKind, string[]> = {
   audio: ["audio/mpeg", "audio/mp3", "audio/ogg", "audio/wav", "audio/x-wav", "audio/webm", "audio/aac", "audio/x-m4a", "audio/mp4"],
   video: ["video/mp4", "video/webm", "video/ogg", "video/quicktime"],
   pdf: ["application/pdf"],
   image: ["image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml"],
+  subtitulos: ["text/vtt", "text/plain"],
 }
 
 export function isMimeAccepted(kind: UploadKind, mimeType: string): boolean {

@@ -48,7 +48,7 @@ export default function AdminReportesGlobal() {
                 onClick={() => setDias(d)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   dias === d
-                    ? "bg-[var(--c-primary)] text-white"
+                    ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                     : "border border-[var(--c-border)] text-[var(--c-text)] hover:bg-[var(--c-bg)]"
                 }`}
               >

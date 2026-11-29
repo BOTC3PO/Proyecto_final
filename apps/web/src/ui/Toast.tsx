@@ -77,7 +77,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   const primaryBtnStyle: CSSProperties = {
     borderRadius: "var(--r-sm)",
     background: "var(--c-primary)",
-    color: "var(--c-text-on-dark)",
+    color: "var(--c-on-primary)",
     padding: "var(--space-1) var(--space-3)",
     fontSize: "var(--text-xs)",
     fontWeight: "var(--fw-semibold)",

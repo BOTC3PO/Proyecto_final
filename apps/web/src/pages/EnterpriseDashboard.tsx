@@ -108,7 +108,7 @@ export default function EnterpriseDashboard() {
         <div className="flex gap-2">
           <Link
             to="/enterprise/aulas"
-            className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+            className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
           >{t("enterpriseDashboard.crearAula")}</Link>
         </div>
       </div>
@@ -205,7 +205,7 @@ export default function EnterpriseDashboard() {
             <div className="sm:col-span-2 flex items-center gap-3">
               <button
                 type="submit" disabled={submitting || !form.name.trim()}
-                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
               >
                 {submitting ? 'Creando...' : 'Crear aula'}
               </button>

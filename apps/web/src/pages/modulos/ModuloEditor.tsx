@@ -762,7 +762,7 @@ export default function ModuloEditor() {
             onClick={() => setVistaAlumnoOpen(true)}
             aria-label={t("moduloEditor.abrirVistaAlumno")}
             data-testid="vista-alumno-open"
-            className="rounded-md border border-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-[var(--c-primary)] hover:bg-[var(--c-primary)] hover:text-white"
+            className="rounded-md border border-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-[var(--c-primary)] hover:bg-[var(--c-primary)] hover:text-[var(--c-on-primary)]"
           >{t("moduloEditor.vistaAlumno")}</button>
         </header>
         <a href="#main-content" className="skip-link">{t("moduloEditor.saltarAlContenido")}</a>
@@ -1843,7 +1843,7 @@ export default function ModuloEditor() {
                   {!id ? (
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-text-on-dark)] hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
                       data-testid="guardar-para-cuestionarios"
                     >
                       <span className="text-base leading-none">💾</span>{t("moduloEditor.guardarModuloParaAgregarCuestionarios")}</button>
@@ -1856,7 +1856,7 @@ export default function ModuloEditor() {
                   {id ? (
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-text-on-dark)] hover:opacity-90 transition-opacity disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity disabled:opacity-60"
                       data-testid="crear-cuestionario"
                       disabled={creandoCuestionario}
                       onClick={() => void handleCrearCuestionario()}
@@ -2205,7 +2205,7 @@ export default function ModuloEditor() {
                     ) : null}
                     <button
                       type="submit"
-                      className="rounded-xl bg-[var(--c-primary)] px-6 py-2.5 text-sm font-semibold text-[var(--c-text-on-dark)] hover:opacity-90 disabled:opacity-50 transition-opacity"
+                      className="rounded-xl bg-[var(--c-primary)] px-6 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
                       disabled={status === "saving"}
                     >
                       {status === "saving"

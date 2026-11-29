@@ -12,7 +12,7 @@ export default function NotFound() {
       <div className="flex gap-3 mt-8">
         <Link
           to="/"
-          className="rounded-xl bg-[var(--c-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+          className="rounded-xl bg-[var(--c-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
         >{t("notFound.irAlInicio")}</Link>
         <button
           onClick={() => window.history.back()}

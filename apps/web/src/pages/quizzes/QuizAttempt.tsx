@@ -1599,7 +1599,7 @@ export default function QuizAttempt() {
                                 cursor: "pointer",
                                 border: i === pageIndex ? "none" : "1px solid var(--c-border)",
                                 background: i === pageIndex ? "var(--c-primary)" : "transparent",
-                                color: i === pageIndex ? "var(--c-text-on-dark)" : "var(--c-text)",
+                                color: i === pageIndex ? "var(--c-on-primary)" : "var(--c-text)",
                               }}
                               data-testid={`quiz-nav-page-${i}`}
                             >

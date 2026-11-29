@@ -1,5 +1,6 @@
 import type { VideoBlock } from "../types"
 import { MediaUploader } from "./MediaUploader"
+import { SubtitulosUploader } from "./SubtitulosUploader"
 
 const inputCls =
   "w-full text-xs border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-text)] rounded px-1.5 py-1 focus:outline-none focus:border-[var(--c-primary)]"
@@ -37,8 +38,12 @@ export function VideoBlockEditor({
         />
       ) : (
         <p className="text-[11px] text-[var(--c-muted)]">
-          Proveedor detectado: <strong>{provider}</strong>. Pegá la URL del embed.
+          Proveedor detectado: <strong>{provider}</strong>. Pegá la URL del embed. Los subtítulos se cargan en{" "}
+          {provider === "youtube" ? "YouTube" : "Vimeo"}, que los muestra en su reproductor.
         </p>
+      )}
+      {provider === "file" && (
+        <SubtitulosUploader url={block.subtitulos} onChange={(subtitulos) => onUpdate({ subtitulos })} />
       )}
       <input
         type="text"

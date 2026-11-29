@@ -145,7 +145,7 @@ export default function BancoCuestionarios({ onImport }: BancoCuestionariosProps
             onClick={() => setTab(t.value)}
             className={`px-3 py-1.5 text-xs rounded-md font-medium transition-colors ${
               tab === t.value
-                ? "bg-[var(--c-primary)] text-white"
+                ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                 : "text-gray-500 hover:bg-gray-100"
             }`}
           >
@@ -228,7 +228,7 @@ export default function BancoCuestionarios({ onImport }: BancoCuestionariosProps
               <button
                 type="button"
                 onClick={() => handleImportAll(item)}
-                className="rounded-md bg-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-white hover:opacity-90 transition-opacity"
+                className="rounded-md bg-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
               >
                 + Importar todas ({item.questionCount})
               </button>

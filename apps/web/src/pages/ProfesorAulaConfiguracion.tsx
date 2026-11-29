@@ -472,7 +472,7 @@ export default function ProfesorAulaConfiguracion() {
 
             <div className="flex flex-wrap items-center gap-3">
               <button
-                className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60 transition-opacity"
+                className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-60 transition-opacity"
                 type="submit"
                 disabled={isSaving}
               >
@@ -568,7 +568,7 @@ export default function ProfesorAulaConfiguracion() {
               type="button"
               disabled={actSaving || !actForm.titulo.trim() || !actForm.fecha}
               onClick={handleCreateActivity}
-              className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-colors"
+              className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-colors"
             >
               {actSaving ? "Guardando..." : "+ Agregar actividad"}
             </button>
@@ -697,7 +697,7 @@ export default function ProfesorAulaConfiguracion() {
                     type="button"
                     disabled={titularSaving || !candidatoSeleccionado}
                     onClick={handleAgregarTitular}
-                    className="rounded-lg bg-[var(--c-primary)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+                    className="rounded-lg bg-[var(--c-primary)] px-3 py-2 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
                   >{t("profesorAulaConfiguracion.agregarCoTitular")}</button>
                 </div>
               )}
@@ -781,7 +781,7 @@ export default function ProfesorAulaConfiguracion() {
                   type="button"
                   disabled={periodoSaving || !periodoForm.nombre.trim() || !periodoForm.desde || !periodoForm.hasta}
                   onClick={handleCrearPeriodo}
-                  className="rounded-lg bg-[var(--c-primary)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+                  className="rounded-lg bg-[var(--c-primary)] px-3 py-2 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
                 >{t("profesorAulaConfiguracion.agregar")}</button>
               </div>
               {periodoError && <p className="text-xs text-[var(--c-danger)]">{periodoError}</p>}

@@ -183,6 +183,8 @@
   "comun.virtualBook": "Virtual Book",
   "comun.vistaPrevia": "Preview",
   "comun.volver": "Back",
+  "mapaEditor.pantallaChicaTitulo": "The map editor needs a larger screen",
+  "mapaEditor.pantallaChicaTexto": "Open it on a computer or a tablet. On a phone you can view maps that are already made.",
   "admin.panelAdministrativo": "Admin Panel",
   "admin.supervisionGlobalDeLaPlataforma": "Global platform overview.",
   "admin.secciones": "Sections",

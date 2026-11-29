@@ -45,7 +45,7 @@ const ICON_SIZES: Record<ButtonSize, string> = {
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--c-primary)] text-[var(--c-text-on-dark)] border-[var(--c-primary)] " +
+    "bg-[var(--c-primary)] text-[var(--c-on-primary)] border-[var(--c-primary)] " +
     "hover:opacity-90",
   ghost:
     "bg-transparent text-[var(--c-text)] border-[var(--c-border)] " +

@@ -182,7 +182,7 @@ export default function HijosProgreso() {
                   }`}
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-[var(--c-primary)] text-white grid place-content-center font-bold text-sm select-none">
+                    <div className="w-12 h-12 rounded-full bg-[var(--c-primary)] text-[var(--c-on-primary)] grid place-content-center font-bold text-sm select-none">
                       {initials}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -218,7 +218,7 @@ export default function HijosProgreso() {
         {!loading && !error && current && (
           <section className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-4 sm:p-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-[var(--c-primary)] text-white grid place-content-center font-bold text-sm select-none">
+              <div className="w-14 h-14 rounded-full bg-[var(--c-primary)] text-[var(--c-on-primary)] grid place-content-center font-bold text-sm select-none">
                 {current.nombre.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
               </div>
               <div className="flex-1">

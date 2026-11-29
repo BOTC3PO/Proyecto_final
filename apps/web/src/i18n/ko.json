@@ -183,6 +183,8 @@
   "comun.virtualBook": "가상 교재",
   "comun.vistaPrevia": "미리보기",
   "comun.volver": "되돌아가기",
+  "mapaEditor.pantallaChicaTitulo": "지도 편집기는 더 큰 화면이 필요합니다",
+  "mapaEditor.pantallaChicaTexto": "컴퓨터나 태블릿에서 여세요. 휴대폰에서는 만들어진 지도를 볼 수 있습니다.",
   "admin.panelAdministrativo": "관리자 패널",
   "admin.supervisionGlobalDeLaPlataforma": "플랫폼 전체의 감독.",
   "admin.secciones": "섹션",

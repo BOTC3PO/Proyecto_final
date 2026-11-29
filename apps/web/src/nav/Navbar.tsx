@@ -176,7 +176,7 @@ function LoginLink({ block, onClick }: { block?: boolean; onClick?: () => void }
     background: hovered
       ? "color-mix(in srgb, var(--c-primary) 85%, black)"
       : "var(--c-primary)",
-    color: "var(--c-text-on-dark)",
+    color: "var(--c-on-primary)",
     fontFamily: "var(--font-sans)",
     fontSize: "var(--text-sm)",
     fontWeight: "var(--fw-semibold)",

@@ -230,7 +230,7 @@ function AlignButtons({
           className={classNames(
             "w-6 h-6 text-xs rounded font-mono",
             value === a.v
-              ? "bg-[var(--c-primary)] text-white"
+              ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
               : "bg-[var(--c-bg)] text-[var(--c-muted)] hover:bg-[var(--c-border)]"
           )}
         >
@@ -529,7 +529,7 @@ function BlockInspector({
                 className={classNames(
                   "w-7 h-6 text-xs rounded font-mono",
                   block.level === l
-                    ? "bg-[var(--c-primary)] text-white"
+                    ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                     : "bg-[var(--c-bg)] text-[var(--c-muted)] hover:bg-[var(--c-border)]"
                 )}
               >
@@ -1114,7 +1114,7 @@ function AssetsModal({
       <div className="mb-4">
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
         <button
-          className="px-3 py-1.5 text-sm bg-[var(--c-primary)] text-white rounded-lg hover:opacity-90"
+          className="px-3 py-1.5 text-sm bg-[var(--c-primary)] text-[var(--c-on-primary)] rounded-lg hover:opacity-90"
           onClick={() => fileRef.current?.click()}
         >
           + Subir imagen
@@ -1141,7 +1141,7 @@ function AssetsModal({
             )}
             <div className="p-1 text-xs text-[var(--c-text)] truncate">{a.name}</div>
             <button
-              className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded px-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+              className="absolute top-1 right-1 bg-red-500 text-[var(--c-on-primary)] text-xs rounded px-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
               onClick={() => dispatch({ type: "REMOVE_ASSET", assetId: a.id })}
             >
               ✕
@@ -1485,7 +1485,7 @@ function InlineBlock({
               />
               {isSelected && (
                 <div className="absolute inset-0 bg-[var(--c-primary)]/20 flex items-center justify-center rounded">
-                  <span className="bg-[var(--c-primary)] text-white text-xs px-2 py-1 rounded">
+                  <span className="bg-[var(--c-primary)] text-[var(--c-on-primary)] text-xs px-2 py-1 rounded">
                     Cambiar imagen en Inspector
                   </span>
                 </div>
@@ -2007,7 +2007,7 @@ export default function BookEditorPage() {
 
         {/* Guardar en servidor */}
         <button onClick={handleSaveServer}
-          className="px-3 py-1 text-xs rounded-lg bg-[var(--c-primary)] text-white hover:opacity-90 transition-opacity font-medium">
+          className="px-3 py-1 text-xs rounded-lg bg-[var(--c-primary)] text-[var(--c-on-primary)] hover:opacity-90 transition-opacity font-medium">
           Guardar
         </button>
 

@@ -99,7 +99,7 @@ export default function TareaDetalle() {
               className="mt-1 w-full rounded-lg border border-[var(--c-border)] bg-[var(--c-bg)] px-3 py-2 text-sm text-[var(--c-text)]" />
           </label>
           <button type="submit" disabled={enviando || !texto.trim()}
-            className="rounded-lg bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+            className="rounded-lg bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] disabled:opacity-50">
             {entrega ? t("tareas.volverAEntregar") : t("tareas.entregar")}
           </button>
           {msg && <p role="status" className="text-sm text-[var(--c-success)]">{msg}</p>}

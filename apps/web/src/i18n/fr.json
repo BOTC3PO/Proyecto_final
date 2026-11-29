@@ -183,6 +183,8 @@
   "comun.virtualBook": "Livre virtuel",
   "comun.vistaPrevia": "Aperçu",
   "comun.volver": "Retour",
+  "mapaEditor.pantallaChicaTitulo": "L'éditeur de cartes a besoin d'un écran plus grand",
+  "mapaEditor.pantallaChicaTexto": "Ouvrez-le sur un ordinateur ou une tablette. Sur un téléphone, vous pouvez voir les cartes déjà créées.",
   "admin.panelAdministrativo": "Tableau de bord administrateur",
   "admin.supervisionGlobalDeLaPlataforma": "Supervision globale de la plateforme.",
   "admin.secciones": "Sections",

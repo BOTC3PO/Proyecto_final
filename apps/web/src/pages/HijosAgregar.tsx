@@ -70,7 +70,7 @@ export default function HijosAgregar() {
             <div className="flex justify-end">
               <button
                 type="submit" disabled={saving}
-                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
+                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-[var(--c-on-primary)] text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
               >
                 {saving ? "Verificando…" : "Vincular a mi hijo"}
               </button>

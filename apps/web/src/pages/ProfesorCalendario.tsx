@@ -667,7 +667,7 @@ export default function ProfesorCalendario() {
                       !form.fechaInicio ||
                       (tab === "aula" && !form.aulaId)
                     }
-                    className="w-full rounded-xl bg-[var(--c-primary)] py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                    className="w-full rounded-xl bg-[var(--c-primary)] py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
                     {guardando ? t("comun.guardando2") : t("profesorCalendario.guardarEvento")}
                   </button>
 
@@ -788,7 +788,7 @@ export default function ProfesorCalendario() {
                     className="rounded-lg border border-[var(--c-border)] px-3 py-1.5 text-xs font-medium text-[var(--c-text)] hover:bg-[var(--c-bg)] disabled:opacity-50 transition-colors">{t("comun.cancelar")}</button>
                   <button type="submit"
                     disabled={editGuardando || !editForm.titulo.trim() || !editForm.fechaInicio}
-                    className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity">
+                    className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity">
                     {editGuardando ? t("comun.guardando2") : t("comun.guardarCambios")}
                   </button>
                 </div>

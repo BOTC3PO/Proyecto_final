@@ -183,6 +183,8 @@
   "comun.virtualBook": "虚拟书籍",
   "comun.vistaPrevia": "预览",
   "comun.volver": "返回",
+  "mapaEditor.pantallaChicaTitulo": "地图编辑器需要更大的屏幕",
+  "mapaEditor.pantallaChicaTexto": "请在电脑或平板上打开。在手机上可以查看已创建的地图。",
   "admin.panelAdministrativo": "管理面板",
   "admin.supervisionGlobalDeLaPlataforma": "平台全局监控。",
   "admin.secciones": "章节",

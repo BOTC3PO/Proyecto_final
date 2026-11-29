@@ -30,6 +30,16 @@ export function AudioBlockEditor({
         />
       </label>
       <label className="flex flex-col gap-1 text-xs font-medium text-[var(--c-text)]">
+        Transcripción (opcional)
+        <textarea
+          className={inputCls}
+          rows={3}
+          placeholder="Lo que se dice en el audio, para quien no puede escucharlo"
+          value={block.transcripcion ?? ""}
+          onChange={(e) => onUpdate({ transcripcion: e.target.value || undefined })}
+        />
+      </label>
+      <label className="flex flex-col gap-1 text-xs font-medium text-[var(--c-text)]">
         Pie / leyenda
         <input
           type="text"

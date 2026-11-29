@@ -183,6 +183,8 @@
   "comun.virtualBook": "仮想書籍",
   "comun.vistaPrevia": "プレビュー",
   "comun.volver": "戻る",
+  "mapaEditor.pantallaChicaTitulo": "マップエディターには大きな画面が必要です",
+  "mapaEditor.pantallaChicaTexto": "パソコンかタブレットで開いてください。スマートフォンでは作成済みのマップを見られます。",
   "admin.panelAdministrativo": "管理パネル",
   "admin.supervisionGlobalDeLaPlataforma": "プラットフォーム全体の概要。",
   "admin.secciones": "セクション",
