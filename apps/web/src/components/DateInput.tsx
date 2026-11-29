@@ -202,7 +202,7 @@ export default function DateInput({
   };
 
   return (
-    <div className="relative w-full" ref={containerRef} onKeyDown={onKeyDown}>
+    <div role="presentation" className="relative w-full" ref={containerRef} onKeyDown={onKeyDown}>
       {(label ?? t("register.labelCumpleanos")) && (
         <label htmlFor={id} className="block text-gray-800 text-sm mb-2 font-medium">
           {label ?? t("register.labelCumpleanos")}{required ? " *" : ""}
@@ -221,7 +221,8 @@ export default function DateInput({
           onClick={() => setIsOpen((o) => !o)}
           className="w-full px-3 py-2 text-base border border-gray-300 rounded-md bg-white
                      focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500
-                     placeholder:text-gray-400 cursor-pointer"
+                     placeholder:text-gray-500 cursor-pointer"
+          role="combobox"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           aria-controls={id ? `${id}-dialog` : undefined}

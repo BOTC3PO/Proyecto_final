@@ -143,7 +143,8 @@ export default function Menu({
   };
 
   return (
-    <div ref={wrapperRef} style={wrapper} onKeyDown={onKeyDown}>
+    // Contenedor sin rol propio: solo recoge las flechas y Escape del botón y del menú.
+    <div ref={wrapperRef} role="presentation" style={wrapper} onKeyDown={onKeyDown}>
       {trigger({
         onClick: () => setOpen((v) => !v),
         "aria-haspopup": "menu",

@@ -1,3 +1,4 @@
+import { cerrarSiEsElFondo } from "../lib/teclado";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../auth/use-auth";
 import { useIsStaff } from "../auth/use-roles";
@@ -683,15 +684,16 @@ export default function Mensajeria() {
             cuando `avisoEdit` no es null. */}
         {avisoEdit && (
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="aviso-editar-titulo"
+            role="presentation"
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
-            onClick={cerrarEditarAviso}
+            onClick={cerrarSiEsElFondo(cerrarEditarAviso)}
+            onKeyDown={(e) => { if (e.key === "Escape") cerrarEditarAviso(); }}
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="aviso-editar-titulo"
               className="w-full max-w-md rounded-xl bg-[var(--c-surface)] border border-[var(--c-border)] p-5 shadow-xl"
-              onClick={(e) => e.stopPropagation()}
             >
               <h3
                 id="aviso-editar-titulo"

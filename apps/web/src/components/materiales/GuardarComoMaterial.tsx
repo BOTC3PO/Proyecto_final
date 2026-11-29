@@ -1,3 +1,4 @@
+import { cerrarSiEsElFondo } from "../../lib/teclado";
 import { useId, useState } from "react";
 import { apiPost } from "../../lib/api";
 
@@ -112,15 +113,16 @@ export function GuardarComoMaterial({
 
       {status === "asking-title" && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={`${tituloId}-label`}
+          role="presentation"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
-          onClick={reset}
+          onClick={cerrarSiEsElFondo(reset)}
+          onKeyDown={(e) => { if (e.key === "Escape") reset(); }}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${tituloId}-label`}
             className="w-full max-w-md rounded-xl bg-[var(--c-surface)] border border-[var(--c-border)] p-5 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
           >
             <h3 id={`${tituloId}-label`} className="text-base font-semibold text-[var(--c-text)]">{t("guardarComoMaterial.guardarComoMaterial")}</h3>
             <p className="mt-1 text-xs text-[var(--c-muted)]">{t("guardarComoMaterial.elegiUnTituloParaPoder")}</p>

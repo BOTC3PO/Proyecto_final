@@ -28,7 +28,7 @@ export function VideoBlockEditor({
   }
 
   return (
-    <div className="space-y-2" onClick={(e) => e.stopPropagation()}>
+    <div role="presentation" className="space-y-2" onClick={(e) => e.stopPropagation()}>
       {provider === "file" ? (
         <MediaUploader
           kind="video"

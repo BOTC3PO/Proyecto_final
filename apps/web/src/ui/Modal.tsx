@@ -164,6 +164,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
 
   return createPortal(
     <div
+      role="presentation"
       style={overlay}
       onMouseDown={(e) => {
         if (closeOnBackdrop && e.target === e.currentTarget) onClose();

@@ -47,7 +47,7 @@ export default function Contact() {
               >{t("contact.enviarMensaje")}</button>
             </form>
 
-            <aside className="space-y-6 rounded-xl border border-blue-100 bg-blue-50/40 p-6">
+            <div className="space-y-6 rounded-xl border border-blue-100 bg-blue-50/40 p-6">
               <div>
                 <h2 className="text-lg font-semibold text-gray-900">{t("contact.canalesDirectos")}</h2>
                 <p className="mt-2 text-sm text-gray-600">{t("contact.horarioDeAtencionLunesA")}</p>
@@ -64,7 +64,7 @@ export default function Contact() {
                   <span className="font-semibold">{t("contact.oficina")}</span>{t("contact.avCorrientes1234CabaArgentina")}</p>
               </div>
               <div className="rounded-lg bg-white p-4 text-sm text-gray-600 shadow-sm">{t("contact.tambienPodesEscribirnosDesdeEl")}</div>
-            </aside>
+            </div>
           </div>
         </section>
       </div>

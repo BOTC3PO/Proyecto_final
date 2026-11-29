@@ -331,8 +331,9 @@ function Sidebar({ variant = 'desktop', onNavigate }: {
         aria-label={t('aria.navLateral')}
         className="flex-1 overflow-y-auto"
         style={{ paddingBlock: 'var(--space-3)' }}
-        onClick={onNavigate}
       >
+        {/* Al elegir un enlace (clic o Enter, que también dispara el clic) se cierra el menú en pantallas chicas. */}
+        <div role="presentation" onClick={onNavigate}>
         {sections.map((section) => {
           const sectionItems = navItems.filter(item =>
             section.items.includes(item.label)
@@ -369,6 +370,7 @@ function Sidebar({ variant = 'desktop', onNavigate }: {
             </div>
           );
         })}
+        </div>
       </nav>
 
       {/* Selector de tema — FIX-TEMA-CIRCULOS-03: pasa de una grilla de

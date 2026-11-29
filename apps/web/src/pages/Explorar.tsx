@@ -10,7 +10,7 @@ export default function Explorar() {
   return (
     <div className="page-main mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10">
       <header className="space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">{t("nav.explorar")}</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">{t("nav.explorar")}</p>
         <h1 className="text-3xl font-bold text-slate-900 md:text-4xl">{t("explorar.descubreRutasDeAprendizajeDisenadas")}</h1>
         <p className="max-w-2xl text-base text-slate-600">{t("explorar.encuentraModulosRecomendadosProfesoresDestacados")}</p>
       </header>

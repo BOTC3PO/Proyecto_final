@@ -1,3 +1,5 @@
+import { activarConTeclado } from "../lib/teclado";
+import { cerrarSiEsElFondo } from "../lib/teclado";
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import type { Block, Book, BookAsset, BookNote, Page } from "../domain/book/book.types";
@@ -108,15 +110,19 @@ function Modal({
 }) {
   return (
     <div
+      role="presentation"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
-      onClick={onClose}
+      onClick={cerrarSiEsElFondo(onClose)}
+      onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === "string" ? title : undefined}
         className={classNames(
           "bg-[var(--c-surface)] border border-[var(--c-border)] rounded-xl flex flex-col max-h-[90vh]",
           wide ? "w-[700px]" : "w-[520px]"
         )}
-        onClick={(e: React.MouseEvent) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--c-border)]">
           <span className="text-sm font-semibold text-[var(--c-text)]">{title}</span>
@@ -1135,7 +1141,7 @@ function AssetsModal({
             )}
             <div className="p-1 text-xs text-[var(--c-text)] truncate">{a.name}</div>
             <button
-              className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded px-1 opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded px-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
               onClick={() => dispatch({ type: "REMOVE_ASSET", assetId: a.id })}
             >
               ✕
@@ -1317,7 +1323,7 @@ function InlineBlock({
     };
 
     return (
-      <div className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }}>
+      <div role="presentation" className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }} onFocus={onSelect}>
         {blockToolbar}
         <div className="py-1 px-1">
           {isSelected ? (
@@ -1378,7 +1384,7 @@ function InlineBlock({
     };
 
     return (
-      <div className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }}>
+      <div role="presentation" className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }} onFocus={onSelect}>
         {blockToolbar}
         <div className="py-1 px-1">
           {isSelected ? (
@@ -1464,7 +1470,7 @@ function InlineBlock({
     };
 
     return (
-      <div className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }}>
+      <div role="presentation" className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }} onFocus={onSelect}>
         {blockToolbar}
         <div
           className="py-2 px-1 flex flex-col"
@@ -1510,7 +1516,14 @@ function InlineBlock({
   if (block.type === "divider") {
     const divColor = block.color ?? "#94a3b8";
     return (
-      <div className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }}>
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Separador"
+        className={wrapperCls}
+        onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }}
+        onKeyDown={activarConTeclado(onSelect)}
+      >
         {blockToolbar}
         <div className="py-3 px-1">
           <hr style={{ borderColor: divColor, borderTopWidth: 1 }} />
@@ -1521,7 +1534,14 @@ function InlineBlock({
 
   if (block.type === "pageBreak") {
     return (
-      <div className={wrapperCls} onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }}>
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Salto de página"
+        className={wrapperCls}
+        onClick={(e: React.MouseEvent) => { e.stopPropagation(); onSelect(); }}
+        onKeyDown={activarConTeclado(onSelect)}
+      >
         {blockToolbar}
         <div className="py-2 px-1 border border-dashed border-[var(--c-border)] rounded text-center text-xs text-[var(--c-muted)]">
           — Salto de página —
@@ -1564,7 +1584,9 @@ function PageCanvas({
         padding: desktopView ? "56px 120px" : "56px 64px",
         fontFamily: theme.fontFamily ?? "serif",
       }}
+      role="presentation"
       onClick={() => dispatch({ type: "SELECT_BLOCK", blockId: null })}
+      onKeyDown={(e) => { if (e.key === "Escape") dispatch({ type: "SELECT_BLOCK", blockId: null }); }}
     >
       <div className="flex-1 space-y-2">
         {page.content.length === 0 && (
@@ -2382,7 +2404,7 @@ export default function BookEditorPage() {
               return (
                 <div
                   key={page.id}
-                  aria-current={isActive ? "true" : undefined}
+                  role="presentation"
                   className={classNames(
                     "group flex items-center gap-1 px-2 py-1.5 cursor-pointer border-b border-[var(--c-border)] select-none",
                     isActive
@@ -2391,7 +2413,13 @@ export default function BookEditorPage() {
                   )}
                   onClick={() => dispatch({ type: "SELECT_PAGE", pageId: page.id })}
                 >
-                  <div className="flex-1 min-w-0">
+                  <div
+                    className="flex-1 min-w-0"
+                    role="button"
+                    tabIndex={0}
+                    aria-current={isActive ? "page" : undefined}
+                    onKeyDown={activarConTeclado(() => dispatch({ type: "SELECT_PAGE", pageId: page.id }))}
+                  >
                     <p
                       className={classNames(
                         "text-xs truncate",
@@ -2403,7 +2431,7 @@ export default function BookEditorPage() {
                     <p className="text-xs text-[var(--c-muted)] truncate">{page.content.length} bloques</p>
                   </div>
                   {isActive && (
-                    <div className="flex flex-col gap-0.5 opacity-0 group-hover:opacity-100">
+                    <div className="flex flex-col gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
                       <button
                         className="text-[var(--c-muted)] hover:text-[var(--c-text)] text-xs leading-none"
                         title="Mover arriba"
@@ -2429,7 +2457,7 @@ export default function BookEditorPage() {
                     </div>
                   )}
                   {isActive && (
-                    <div className="flex gap-0.5 opacity-0 group-hover:opacity-100">
+                    <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
                       <button
                         className="text-[var(--c-muted)] hover:text-[var(--c-primary)] text-xs"
                         title="Duplicar"

@@ -127,20 +127,21 @@ function DateInput({
   return (
     <div className="relative w-full" ref={containerRef}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+        <label htmlFor="register-cumpleanos" className="block text-sm font-medium text-gray-700 mb-1.5">
           {label ?? t("register.labelCumpleanos")} {required && <span className="text-red-500">*</span>}
         </label>
       )}
 
       <div className="relative">
         <button
+          id="register-cumpleanos"
           type="button"
           onClick={() => setIsOpen(o => !o)}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           className="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-left pr-12"
         >
-          {display || <span className="text-gray-400">{placeholder}</span>}
+          {display || <span className="text-gray-500">{placeholder}</span>}
         </button>
 
         {/* Icono calendario inline */}
@@ -167,6 +168,7 @@ function DateInput({
 
             <div className="flex-1 flex items-center justify-center gap-2">
               <select
+                aria-label={t("common.mes")}
                 value={currentMonth}
                 onChange={(e) => setCurrentMonth(parseInt(e.target.value))}
                 className="px-3 py-1.5 text-sm font-semibold text-gray-800 bg-white border-2 border-gray-200 
@@ -180,6 +182,7 @@ function DateInput({
               </select>
 
               <select
+                aria-label={t("common.anio")}
                 value={currentYear}
                 onChange={(e) => setCurrentYear(parseInt(e.target.value))}
                 className="px-3 py-1.5 text-sm font-semibold text-gray-800 bg-white border-2 border-gray-200 
@@ -325,6 +328,7 @@ export default function RegistrationForm() {
       })
       .catch((err: Error) => {
         if (!active) return;
+        console.error("[registro] opciones:", err);
         setOptionsError(err.message);
       });
     return () => {
@@ -446,8 +450,9 @@ export default function RegistrationForm() {
 
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelNombreCompleto")}</label>
+              <label htmlFor="register-campo-1" className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelNombreCompleto")}</label>
               <input
+                id="register-campo-1"
                 type="text"
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -456,8 +461,9 @@ export default function RegistrationForm() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelUsuarioPublico")}</label>
+              <label htmlFor="register-campo-2" className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelUsuarioPublico")}</label>
               <input
+                id="register-campo-2"
                 type="text"
                 value={formData.username}
                 onChange={(e) => setFormData({ ...formData, username: e.target.value })}
@@ -466,8 +472,9 @@ export default function RegistrationForm() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelEmail")}</label>
+              <label htmlFor="register-campo-3" className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelEmail")}</label>
               <input
+                id="register-campo-3"
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -490,7 +497,7 @@ export default function RegistrationForm() {
               months={monthOptions}
             />
             {optionsError && (
-              <p className="text-sm text-red-600">{t("register.errorOpciones")}: {optionsError}</p>
+              <p className="text-sm text-red-600" role="alert">{t("register.errorOpciones")}. {t("register.errorOpcionesReintentar")}</p>
             )}
             {/* Campo oculto ISO para enviar al backend si querés */}
             <input type="hidden" name="birthday_iso" value={formData.birthdateISO} />
@@ -512,8 +519,9 @@ export default function RegistrationForm() {
 
             {formData.role === "TEACHER" && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelTipoProfesor")}</label>
+                <label htmlFor="register-campo-4" className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelTipoProfesor")}</label>
                 <select
+                  id="register-campo-4"
                   value={formData.teacherType}
                   onChange={(e) => setFormData({ ...formData, teacherType: e.target.value })}
                   className="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:ring-blue-500"
@@ -530,8 +538,9 @@ export default function RegistrationForm() {
 
             {formData.role === "PARENT" ? (
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Código de invitación de la escuela</label>
+                <label htmlFor="register-campo-5" className="block text-sm font-medium text-gray-700 mb-1.5">Código de invitación de la escuela</label>
                 <input
+                  id="register-campo-5"
                   type="text"
                   value={formData.inviteCode}
                   onChange={(e) => setFormData({ ...formData, inviteCode: e.target.value.toUpperCase() })}
@@ -549,10 +558,11 @@ export default function RegistrationForm() {
               </div>
             ) : (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label htmlFor="register-campo-6" className="block text-sm font-medium text-gray-700 mb-1.5">
                 {t("register.labelCodigoEscuela")}{formData.role !== "TEACHER" ? t("register.opcional") : ""}
               </label>
               <input
+                id="register-campo-6"
                 type="text"
                 value={formData.schoolCode}
                 onChange={(e) => setFormData({ ...formData, schoolCode: e.target.value })}
@@ -570,8 +580,9 @@ export default function RegistrationForm() {
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("auth.contrasena")}</label>
+              <label htmlFor="register-campo-7" className="block text-sm font-medium text-gray-700 mb-1.5">{t("auth.contrasena")}</label>
               <input
+                id="register-campo-7"
                 type="password"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -585,8 +596,9 @@ export default function RegistrationForm() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelRepetirContrasena")}</label>
+              <label htmlFor="register-campo-8" className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.labelRepetirContrasena")}</label>
               <input
+                id="register-campo-8"
                 type="password"
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}

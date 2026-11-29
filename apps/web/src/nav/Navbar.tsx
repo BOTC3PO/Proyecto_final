@@ -152,7 +152,7 @@ function PublicNavLink({
         color: "#ffffff",
         textDecoration: isActive ? "underline" : "none",
         textUnderlineOffset: "4px",
-        background: isActive || hovered ? "color-mix(in srgb, #ffffff 12%, transparent)" : "transparent",
+        background: hovered ? "color-mix(in srgb, #ffffff 12%, transparent)" : "transparent",
         transition: "color 120ms ease, background-color 120ms ease",
       })}
     >

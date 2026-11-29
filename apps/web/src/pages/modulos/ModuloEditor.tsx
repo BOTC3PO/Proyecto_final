@@ -1399,7 +1399,7 @@ export default function ModuloEditor() {
                             </p>
                           </div>
                           {/* Reorder buttons */}
-                          <div className="flex shrink-0 items-center gap-1" onClick={(event) => event.stopPropagation()}>
+                          <div role="presentation" className="flex shrink-0 items-center gap-1" onClick={(event) => event.stopPropagation()}>
                             <button
                               type="button"
                               title={t("moduloEditor.moverArriba")}
