@@ -702,7 +702,8 @@ cobros.post("/api/pasarelas/webhook/:provider", async (req, res) => {
       });
     }
   } else if (estado === "fallida") {
-    await prisma.pago.update({ where: { id: pago.id }, data: { estado: "fallida", updatedAt: now() } });
+    // Solo un pago todavía abierto pasa a fallida: uno ya cobrado o en revisión no se baja.
+    await prisma.pago.updateMany({ where: { id: pago.id, estado: { in: ["pendiente", "en_proceso"] } }, data: { estado: "fallida", updatedAt: now() } });
   }
 
   res.json({ ok: true });

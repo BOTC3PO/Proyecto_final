@@ -345,6 +345,23 @@ function evalFunCall(
   );
 }
 
+/**
+ * Tope de lo que una evaluación puede materializar en listas por comprensión. Las plantillas se ejecutan en
+ * el servidor al corregir: antes `[for i in 1..N: i]` con N enorme bloqueaba la API (auditoría 11/2026).
+ * El presupuesto es por contexto de evaluación (una generación), así que también acota las anidadas.
+ */
+export const MAX_ELEMENTOS_RANGO = 10_000;
+export const MAX_ELEMENTOS_POR_EVALUACION = 100_000;
+const elementosUsados = new WeakMap<EvalContext, number>();
+
+function consumirElementos(ctx: EvalContext, n: number, expr: Expr) {
+  const total = (elementosUsados.get(ctx) ?? 0) + n;
+  if (total > MAX_ELEMENTOS_POR_EVALUACION) {
+    throw new EvalError(`la plantilla genera demasiados elementos (máximo ${MAX_ELEMENTOS_POR_EVALUACION})`, locOf(expr));
+  }
+  elementosUsados.set(ctx, total);
+}
+
 function evalForComp(
   expr: ForComprehension,
   scope: Scope,
@@ -360,6 +377,11 @@ function evalForComp(
     if (!Number.isInteger(from) || !Number.isInteger(to)) {
       throw new EvalError(`rango requiere enteros`, locOf(expr));
     }
+    const largo = Math.abs(to - from) + 1;
+    if (largo > MAX_ELEMENTOS_RANGO) {
+      throw new EvalError(`rango demasiado largo (${largo} elementos; máximo ${MAX_ELEMENTOS_RANGO})`, locOf(expr));
+    }
+    consumirElementos(ctx, largo, expr);
     items = [];
     if (from <= to) {
       for (let i = from; i <= to; i++) items.push(i);
@@ -372,6 +394,7 @@ function evalForComp(
       throw new EvalError(`iterable debe ser array`, locOf(expr));
     }
     items = val;
+    consumirElementos(ctx, items.length, expr);
   }
   return items.map((item) => {
     const childScope = scope.extend({ [expr.variable]: item });

@@ -4,7 +4,7 @@
  * Verificaciones:
  *  - Sin token → 401 en GET, POST, PATCH.
  *  - STUDENT con token → 403 en POST y PATCH (escritura es staff-only).
- *  - TEACHER con token → 201 en POST, 200 en PATCH, 200 en GET.
+ *  - TEACHER con token → 201 en POST, 403 en PATCH (solo ADMIN), 200 en GET.
  *  - STUDENT con token → 200 en GET (lectura disponible para cualquier sesión).
  */
 
@@ -88,18 +88,28 @@ test("SEC-01: PATCH /api/block-documents/:id con STUDENT → 403", async () => {
     body: { document: { type: "doc", content: [] } },
   });
   assert.equal(r.status, 403);
-  assert.equal((r.body as { error?: string }).error, "Staff role required");
+  assert.equal((r.body as { error?: string }).error, "Admin role required");
 });
 
-test("SEC-01: PATCH /api/block-documents/:id con TEACHER → 200 (actualiza documento)", async () => {
+// Auditoría 11/2026: los documentos no tienen dueño y el editor siempre crea uno nuevo; modificar uno existente
+// es solo del ADMIN (antes cualquier docente sobrescribía el de otra escuela).
+test("SEC-01: PATCH /api/block-documents/:id con TEACHER → 403 (no se pisa un documento existente)", async () => {
   const token = tokenFor({ id: TEACHER_ID, role: "TEACHER" });
   const r = await jsonRequest(baseUrl, "PATCH", `/api/block-documents/${createdDocId}`, {
     token,
+    body: { document: { type: "doc", content: [{ type: "paragraph", text: "Pisado" }] } },
+  });
+  assert.equal(r.status, 403);
+});
+
+test("SEC-01: PATCH /api/block-documents/:id con ADMIN → 200", async () => {
+  seedUser({ id: "admin-blocks", role: "ADMIN" });
+  const r = await jsonRequest(baseUrl, "PATCH", `/api/block-documents/${createdDocId}`, {
+    token: tokenFor({ id: "admin-blocks", role: "ADMIN" }),
     body: { document: { type: "doc", content: [{ type: "paragraph", text: "Actualizado" }] } },
   });
   assert.equal(r.status, 200);
-  const body = r.body as { id?: string };
-  assert.equal(body.id, createdDocId);
+  assert.equal((r.body as { id?: string }).id, createdDocId);
 });
 
 // ─── GET /api/block-documents/:id ────────────────────────────────────────
