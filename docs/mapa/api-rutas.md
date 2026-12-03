@@ -939,12 +939,12 @@ La columna «Controles» lista los middlewares declarados en la ruta. Los permis
 | GET | `/api/suscripciones/estado` | con sesión | requireUser | [suscripciones.ts:52](../../api/src/routes/suscripciones.ts#L52) |
 | GET | `/api/suscripciones/historial` | con sesión | requireUser | [suscripciones.ts:78](../../api/src/routes/suscripciones.ts#L78) |
 | POST | `/api/suscripciones/cancelar` | con sesión | requireUser | [suscripciones.ts:120](../../api/src/routes/suscripciones.ts#L120) |
-| POST | `/api/suscripciones/reembolso` | con sesión | requireUser | [suscripciones.ts:158](../../api/src/routes/suscripciones.ts#L158) |
-| GET | `/api/admin/suscripciones` | con sesión | requireAdmin | [suscripciones.ts:202](../../api/src/routes/suscripciones.ts#L202) |
-| POST | `/api/admin/suscripciones/activar` | con sesión | requireAdmin | [suscripciones.ts:224](../../api/src/routes/suscripciones.ts#L224) |
-| GET | `/api/admin/suscripciones/reembolsos` | con sesión | requireAdmin | [suscripciones.ts:232](../../api/src/routes/suscripciones.ts#L232) |
-| POST | `/api/suscripciones/iniciar` | con sesión | requireUser | [suscripciones.ts:251](../../api/src/routes/suscripciones.ts#L251) |
-| POST | `/api/suscripciones/webhook` | con sesión | — | [suscripciones.ts:259](../../api/src/routes/suscripciones.ts#L259) |
+| POST | `/api/suscripciones/reembolso` | con sesión | requireUser | [suscripciones.ts:157](../../api/src/routes/suscripciones.ts#L157) |
+| GET | `/api/admin/suscripciones` | con sesión | requireAdmin | [suscripciones.ts:201](../../api/src/routes/suscripciones.ts#L201) |
+| POST | `/api/admin/suscripciones/activar` | con sesión | requireAdmin | [suscripciones.ts:223](../../api/src/routes/suscripciones.ts#L223) |
+| GET | `/api/admin/suscripciones/reembolsos` | con sesión | requireAdmin | [suscripciones.ts:231](../../api/src/routes/suscripciones.ts#L231) |
+| POST | `/api/suscripciones/iniciar` | con sesión | requireUser | [suscripciones.ts:250](../../api/src/routes/suscripciones.ts#L250) |
+| POST | `/api/suscripciones/webhook` | con sesión | — | [suscripciones.ts:258](../../api/src/routes/suscripciones.ts#L258) |
 
 ## sync
 
