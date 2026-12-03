@@ -119,7 +119,6 @@ function puedeGestionarSuscripcion(req: unknown, sub: { entidadTipo: string; ent
 // ── POST /api/suscripciones/cancelar ────────────────────────
 suscripciones.post("/api/suscripciones/cancelar", requireUser, async (req, res) => {
   const userId = getId(req as never);
-  const user = getUserFromReq(req as never);
   if (!userId) return res.status(401).json({ error: "no autenticado" });
   const pedido = validarCuerpo(SuscripcionIdSchema, req, res);
   if (!pedido) return;
