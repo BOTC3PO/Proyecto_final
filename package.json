@@ -14,6 +14,8 @@
     "test:web": "pnpm --filter ./apps/web test",
     "test:api": "pnpm --filter ./api test",
     "dev": "pnpm --filter api --filter web --parallel run dev",
-    "dev:mobile": "pnpm --filter api --filter web --filter mobile --parallel run dev"
+    "dev:mobile": "pnpm --filter api --filter web --filter mobile --parallel run dev",
+    "mapa": "node tools/mapa-del-sistema/generar.mjs",
+    "mapa:comprobar": "node tools/mapa-del-sistema/generar.mjs --comprobar"
   }
 }
