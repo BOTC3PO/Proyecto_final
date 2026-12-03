@@ -33,6 +33,12 @@ export function AudioBlockRenderer({ block }: Props) {
           {block.caption}
         </figcaption>
       )}
+      {block.transcripcion && (
+        <details className="text-sm text-[var(--c-text)]">
+          <summary className="cursor-pointer text-xs text-[var(--c-muted)]">Transcripción</summary>
+          <p className="mt-1 whitespace-pre-line">{block.transcripcion}</p>
+        </details>
+      )}
     </figure>
   )
 }

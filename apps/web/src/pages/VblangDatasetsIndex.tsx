@@ -6,6 +6,7 @@
  * inline (nombre + columnas). Al confirmar redirige al editor del dataset.
  */
 
+import { cerrarSiEsElFondo } from "../lib/teclado";
 import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
@@ -183,17 +184,21 @@ function CreateModal({ onClose, onCreated }: CreateModalProps) {
 
   return (
     <div
+      role="presentation"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
       data-testid="dataset-create-modal"
-      onClick={onClose}
+      onClick={cerrarSiEsElFondo(onClose)}
+      onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
     >
       <form
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dataset-create-titulo"
         onSubmit={handleSubmit}
-        onClick={(e) => e.stopPropagation()}
         className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl space-y-4"
       >
         <header className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{t("vblangDatasetsIndex.nuevoDataset")}</h2>
+          <h2 id="dataset-create-titulo" className="text-lg font-semibold">{t("vblangDatasetsIndex.nuevoDataset")}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -355,8 +360,8 @@ export default function VblangDatasetsIndex({
   };
 
   return (
-    <main
-      className="min-h-screen bg-[var(--c-bg,#f8fafc)] p-6"
+    <div
+      className="page-main min-h-screen bg-[var(--c-bg,#f8fafc)] p-6"
       data-testid="datasets-index"
     >
       <div className="mx-auto max-w-6xl space-y-4">
@@ -463,6 +468,6 @@ export default function VblangDatasetsIndex({
           }}
         />
       )}
-    </main>
+    </div>
   );
 }

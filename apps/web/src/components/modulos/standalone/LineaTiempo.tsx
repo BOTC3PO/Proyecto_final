@@ -1,3 +1,4 @@
+import { cerrarSiEsElFondo } from "../../../lib/teclado";
 import { useId, useMemo, useState } from "react";
 import { type LineaTiempoConfig, type LineaTiempoCategoria, type LineaTiempoEvento } from "./types";
 import { GuardarComoMaterial } from "../../materiales/GuardarComoMaterial";
@@ -417,13 +418,17 @@ function LineaTiempoEditor({ config, onChange, materialId }: EditorProps) {
 
       {draft && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t("lineaTiempo.evento")}
-          onClick={closePanel}
+          role="presentation"
+          onClick={cerrarSiEsElFondo(closePanel)}
+          onKeyDown={(e) => { if (e.key === "Escape") closePanel(); }}
           className="fixed inset-0 z-50 flex justify-end bg-[color-mix(in_srgb,var(--c-text)_35%,transparent)]"
         >
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm h-full bg-[var(--c-surface)] p-6 overflow-y-auto space-y-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("lineaTiempo.evento")}
+            className="w-full max-w-sm h-full bg-[var(--c-surface)] p-6 overflow-y-auto space-y-4"
+          >
             <h4 className="text-lg font-semibold text-[var(--c-text)]">{t("lineaTiempo.evento")}</h4>
             <div>
               <label className="block text-xs text-[var(--c-muted)] mb-1">{t("comun.titulo")}</label>

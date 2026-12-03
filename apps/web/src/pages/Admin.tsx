@@ -265,7 +265,7 @@ export default function Admin() {
                 <button
                   onClick={handleSaveConfig}
                   disabled={saving}
-                  className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+                  className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
                 >
                   {saving ? t("comun.guardando") : t("admin.guardarConfiguracion")}
                 </button>

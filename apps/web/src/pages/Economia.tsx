@@ -630,7 +630,7 @@ export default function Economia() {
               </div>
               <button
                 onClick={handleExchange}
-                className="w-full rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+                className="w-full rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
               >{t("economia.comprarFx")}</button>
             </div>
           </div>
@@ -679,7 +679,7 @@ export default function Economia() {
               <button
                 onClick={handleInvertirPF}
                 disabled={pfInvirtiendo}
-                className="w-full rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-40 transition-opacity"
+                className="w-full rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-40 transition-opacity"
               >
                 {pfInvirtiendo ? t("economia.invirtiendo") : t("economia.invertirEnPlazoFijo")}
               </button>
@@ -747,7 +747,7 @@ export default function Economia() {
               <button
                 onClick={handleInvertirFCI}
                 disabled={fciInvirtiendo}
-                className="w-full rounded-xl bg-[var(--c-success)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-40 transition-opacity"
+                className="w-full rounded-xl bg-[var(--c-success)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-40 transition-opacity"
               >
                 {fciInvirtiendo ? t("economia.invirtiendo") : t("economia.invertirEnFci")}
               </button>
@@ -892,7 +892,7 @@ export default function Economia() {
             <button
               onClick={handleTransfer}
               disabled={!transferTo.trim() || transferAmount <= 0 || economy.coins < transferAmount}
-              className="w-full rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-40 transition-opacity"
+              className="w-full rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-40 transition-opacity"
             >
               {t("economia.enviar")} {transferAmount > 0 ? `${transferAmount} 🪙` : t("menualumno.monedas")}
             </button>

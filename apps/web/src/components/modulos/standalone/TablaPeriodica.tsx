@@ -1,3 +1,4 @@
+import { cerrarSiEsElFondo } from "../../../lib/teclado";
 import { useEffect, useId, useState } from "react";
 
 import { useI18n } from "../../../i18n/I18nContext";
@@ -135,15 +136,16 @@ function DetailPanel({ el, onClose }: DetailPanelProps) {
 
   return (
     <div
+      role="presentation"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[color-mix(in_srgb,var(--c-text)_45%,transparent)]"
-      onClick={onClose}
+      onClick={cerrarSiEsElFondo(onClose)}
+      onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         className="bg-[var(--c-surface)] rounded-xl shadow-2xl p-6 max-w-sm w-full mx-4"
-        onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">

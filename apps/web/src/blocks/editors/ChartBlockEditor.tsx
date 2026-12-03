@@ -31,6 +31,7 @@ export function InlineChartTypeToolbar({
       aria-label="Tipo de gráfico"
       className="flex flex-wrap gap-1 p-2 border-b border-[var(--c-border)] bg-[var(--c-bg)] rounded-t-lg"
       onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
     >
       {CHART_TYPE_OPTIONS.map(({ value, label, icon }) => (
         <Button

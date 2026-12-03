@@ -48,7 +48,7 @@ export function InlineLatexEditor({
   })()
 
   return (
-    <div className="flex flex-col gap-3" onClick={(e) => e.stopPropagation()}>
+    <div role="presentation" className="flex flex-col gap-3" onClick={(e) => e.stopPropagation()}>
       <input
         className="w-full text-sm border border-[var(--c-border)] bg-[var(--c-surface)] text-[var(--c-text)] rounded px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-focus-ring)] focus:border-[var(--c-primary)] font-mono"
         value={block.content}

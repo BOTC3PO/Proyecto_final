@@ -1081,7 +1081,7 @@ export default function MapaEditorFull({ initialConfig, onSave, onCancel, materi
       )}
 
       {/* HEADER */}
-      <header className={styles.mapbar} role="banner">
+      <header className={styles.mapbar}>
         <button
           type="button"
           className={`${styles.btn} ${styles.btnGhost}`}
@@ -2160,17 +2160,18 @@ export default function MapaEditorFull({ initialConfig, onSave, onCancel, materi
           <div className={`${styles.section} ${styles.sectionFlex}`} style={{ flex: 1 }}>
             <h2 className={styles.sectionTitle}>{t("mapaEditorFull.anotaciones")}<span style={{ color: "var(--c-muted)", fontWeight: 600 }}>· {config.anotaciones.length}</span>
             </h2>
-            <div className={styles.sectionBody} role="list" aria-label={t("mapaEditorFull.listaDeAnotaciones")}>
-              {config.anotaciones.length === 0 && (
-                <p className="text-xs text-[var(--c-muted)] text-center py-4">{t("mapaEditorFull.sinAnotacionesAun")}</p>
-              )}
+            {config.anotaciones.length === 0 && (
+              <p className="text-xs text-[var(--c-muted)] text-center py-4">{t("mapaEditorFull.sinAnotacionesAun")}</p>
+            )}
+            {/* Lista de selección: cada anotación es una opción (antes «list» con elementos seleccionables). */}
+            <div className={styles.sectionBody} role="listbox" aria-label={t("mapaEditorFull.listaDeAnotaciones")}>
               {config.anotaciones.map((a) => {
                 const capa = capas.find((c) => c.id === a.capaId);
                 const color = a.color ?? capa?.color ?? "var(--c-text)";
                 return (
                   <div
                     key={a.id}
-                    role="listitem"
+                    role="option"
                     tabIndex={0}
                     aria-selected={selectedAnnoId === a.id}
                     onClick={() => setSelectedAnnoId(a.id)}
@@ -2197,7 +2198,7 @@ export default function MapaEditorFull({ initialConfig, onSave, onCancel, materi
       </div>
 
       {/* STATUS BAR */}
-      <footer className="vb-status-bar" role="contentinfo">
+      <footer className="vb-status-bar">
         <span className="stat">{t("mapaEditorFull.herramienta")}<strong>{t(TOOLS.find((tool) => tool.id === activeTool)?.labelKey ?? "mapaEditorFull.mover2")}</strong></span>
         <span className="stat">{t("mapaEditorFull.capaActiva")}<strong>{capas.find((c) => c.id === activeCapaId)?.nombre ?? "—"}</strong></span>
         <span className="stat">{t("mapaEditorFull.anotaciones2")}<strong>{config.anotaciones.length}</strong></span>

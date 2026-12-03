@@ -104,7 +104,7 @@ export default function ReventaTickets({ aulaId, className = "" }: { aulaId: str
               </label>
               {neto > 0 && <p className="text-xs text-[var(--c-muted)]">{interpolar(t("reventa.recibis"), { neto })}</p>}
               <button type="submit" disabled={ocupado || !(precio > 0) || !form.receptorId}
-                className="w-full rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">
+                className="w-full rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] disabled:opacity-50">
                 {t("reventa.ofrecer")}
               </button>
             </>
@@ -126,7 +126,7 @@ export default function ReventaTickets({ aulaId, className = "" }: { aulaId: str
               <div className="flex gap-2">
                 {!o.soyVendedor && (
                   <button type="button" disabled={ocupado} onClick={() => void accion(() => aceptarOferta(o.id), t("reventa.aceptada"))}
-                    className="rounded-lg bg-[var(--c-primary)] px-2 py-1 font-semibold text-white disabled:opacity-50">
+                    className="rounded-lg bg-[var(--c-primary)] px-2 py-1 font-semibold text-[var(--c-on-primary)] disabled:opacity-50">
                     {t("reventa.aceptar")}
                   </button>
                 )}

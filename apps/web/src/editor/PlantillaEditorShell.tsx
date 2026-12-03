@@ -163,11 +163,11 @@ export interface PlantillaEditorShellProps {
 /* ─── constantes visuales ────────────────────────────────────────────── */
 
 const ACCENT_HEX: Record<AccentKey, string> = {
-  azul: "#2f6df6",
+  azul: "#2b68f0",
   teal: "#0f766e",
   violeta: "#7c3aed",
-  naranja: "#e0532f",
-  verde: "#0e9f6e",
+  naranja: "#c8461f",
+  verde: "#047857",
 };
 const ACCENT_DARK_HEX: Record<AccentKey, string> = {
   azul: "#5b8dee",
@@ -1402,7 +1402,7 @@ export default function PlantillaEditorShell({
 
         {/* CENTER — form (top) + code drawer (bottom), según codeMode.
             Si la consumidora provee renderCenterFull, ocupa todo el centro. */}
-        <main style={centerWrapStyle} aria-label="Editor de la pregunta">
+        <section style={centerWrapStyle} aria-label="Editor de la pregunta">
           {renderCenterFull ?? (
           <>
           {/* ── FORMULARIO ─────────────────────────────────────── */}
@@ -1454,7 +1454,7 @@ export default function PlantillaEditorShell({
           ) : null}
           </>
           )}
-        </main>
+        </section>
 
         {/* AUX (property grid) */}
         <aside

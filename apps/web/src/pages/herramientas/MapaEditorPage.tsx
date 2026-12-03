@@ -26,6 +26,7 @@ import { useAuth } from "../../auth/use-auth";
 import { loadDraft, saveDraft, clearDraft } from "./mapa-draft";
 import MapaEditorFull from "./MapaEditorFull";
 import { useI18n } from "../../i18n/I18nContext";
+import { useIsNarrowViewport } from "../../hooks/useIsNarrowViewport";
 
 export default function MapaEditorPage() {
   const { t } = useI18n();
@@ -101,9 +102,29 @@ export default function MapaEditorPage() {
     [navigate],
   );
 
+  const pantallaChica = useIsNarrowViewport();
+
   const handleDraftSaved = useCallback(() => {
     clearDraft();
   }, []);
+
+  // El editor de mapas no está pensado para teléfono (necesita ~900 px de ancho): en pantallas chicas se avisa
+  // en vez de mostrar un editor que no entra.
+  if (pantallaChica) {
+    return (
+      <div className="mx-auto max-w-md p-8 text-center space-y-3" role="status">
+        <h1 className="text-lg font-semibold text-[var(--c-text)]">{t("mapaEditor.pantallaChicaTitulo")}</h1>
+        <p className="text-sm text-[var(--c-muted)]">{t("mapaEditor.pantallaChicaTexto")}</p>
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="rounded-lg border border-[var(--c-border)] px-4 py-2 text-sm text-[var(--c-text)] hover:bg-[var(--c-hover)]"
+        >
+          {t("comun.volver")}
+        </button>
+      </div>
+    );
+  }
 
   if (loadingMaterial) {
     return (

@@ -168,6 +168,8 @@ export type AudioBlock = {
   alt: string            // descripción para TTS y accesibilidad (transcripción opcional)
   caption?: string       // pie/leyenda visible
   mimeType?: string      // ej. "audio/mpeg", opcional, se detecta en la subida
+  /** Transcripción del audio. Los navegadores no muestran subtítulos en un reproductor de audio: el texto es la alternativa. */
+  transcripcion?: string
 }
 
 /**
@@ -182,6 +184,8 @@ export type VideoBlock = {
   alt: string            // descripción para TTS
   caption?: string
   provider?: "file" | "youtube" | "vimeo"   // detectado en editor si vacío
+  /** URL de subtítulos WebVTT (solo videos subidos; YouTube y Vimeo usan los suyos). */
+  subtitulos?: string
 }
 
 /**

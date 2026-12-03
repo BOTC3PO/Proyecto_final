@@ -55,7 +55,7 @@ export default function PlantillasModeracion() {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--c-bg,#f8fafc)] p-6">
+    <div className="page-main min-h-screen bg-[var(--c-bg,#f8fafc)] p-6">
       <div className="mx-auto max-w-5xl space-y-4">
         <header>
           <h1 className="text-2xl font-bold">{t("plantillasModeracion.moderacionDePlantillasVblang")}</h1>
@@ -126,6 +126,6 @@ export default function PlantillasModeracion() {
           </ul>
         )}
       </div>
-    </main>
+    </div>
   );
 }

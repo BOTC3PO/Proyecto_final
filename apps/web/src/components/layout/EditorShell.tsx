@@ -79,9 +79,9 @@ export default function EditorShell({
       >
         {meta}
       </aside>
-      <main className="editor-shell__col editor-shell__col--center">
+      <div className="editor-shell__col editor-shell__col--center">
         {children}
-      </main>
+      </div>
       <aside
         aria-label={auxLabel}
         className="editor-shell__col editor-shell__col--aux"

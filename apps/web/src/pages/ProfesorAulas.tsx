@@ -434,7 +434,7 @@ export default function ProfesorAulas() {
                 <button
                   type="submit"
                   disabled={isSubmitting || (!editingId && !effectiveSchoolId)}
-                  className="rounded-md bg-[var(--c-primary)] px-4 py-2 text-white hover:opacity-90 disabled:opacity-60"
+                  className="rounded-md bg-[var(--c-primary)] px-4 py-2 text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-60"
                 >
                   {editingId ? t("comun.guardarCambios") : t("enterpriseDashboard.crearAula2")}
                 </button>
@@ -689,7 +689,7 @@ function AulaCardActions({
         // FIX-BUG-NEW-01 — botón primario "Entrar" siempre
         // visible. La card es para teachers; el docente entra
         // al aula con un click sin pasar por Configurar.
-        className="inline-flex items-center gap-1.5 rounded-md bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 transition-opacity"
+        className="inline-flex items-center gap-1.5 rounded-md bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
       >
         {t("profesorAulas.entrar")}
       </Link>

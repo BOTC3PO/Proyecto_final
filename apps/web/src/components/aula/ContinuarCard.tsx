@@ -65,7 +65,7 @@ export default function ContinuarCard({ modules }: ContinuarCardProps) {
       <Link
         to={`/modulos/${target.id}`}
         data-testid="continuar-link"
-        className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-primary)]"
+        className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-primary)]"
       >{t("continuarCard.continuar")}</Link>
     </div>
   );

@@ -87,6 +87,7 @@ export function VideoBlockRenderer({ block }: Props) {
         aria-label={block.alt || "Video"}
       >
         <source src={block.url} />
+        {block.subtitulos && <track kind="captions" src={block.subtitulos} srcLang="es" label="Español" default />}
         Tu navegador no soporta el elemento de video.{" "}
         <a href={block.url} className="underline">
           Descargar video

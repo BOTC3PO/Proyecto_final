@@ -9,15 +9,15 @@ export default function Metodologia(){
   });
   return(
 <>
-  <section className="bg-sky-500 text-white">
+  <section className="bg-sky-700 text-white">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center">
       <h1 className="text-3xl md:text-4xl font-bold">{t('metodologia.metodologiaDeEnsenanza')}</h1>
-      <p className="mt-4 opacity-95">{t('metodologia.unaAproximacionModernaYAdaptativa')}</p>
+      <p className="mt-4">{t('metodologia.unaAproximacionModernaYAdaptativa')}</p>
     </div>
   </section>
 
 
-  <main className="flex-1">
+  <div className="flex-1">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <section className="bg-white rounded-xl shadow p-6">
         <h2 className="text-2xl font-bold text-blue-700">{t('metodologia.principiosFundamentales')}</h2>
@@ -104,7 +104,7 @@ export default function Metodologia(){
         </div>
       </section>
     </div>
-  </main>
+  </div>
 </>
 
 ) }

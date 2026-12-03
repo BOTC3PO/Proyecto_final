@@ -11,7 +11,7 @@ export function LinkBlockEditor({
   onUpdate: (patch: Record<string, unknown>) => void
 }) {
   return (
-    <div className="space-y-2" onClick={(e) => e.stopPropagation()}>
+    <div role="presentation" className="space-y-2" onClick={(e) => e.stopPropagation()}>
       <label className="flex flex-col gap-1 text-xs font-medium text-[var(--c-text)]">
         URL *
         <input

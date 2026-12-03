@@ -229,7 +229,7 @@ export default function ProfesorAsistencia() {
               type="button"
               onClick={handleGuardar}
               disabled={saving}
-              className="rounded-md bg-[var(--c-primary)] px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+              className="rounded-md bg-[var(--c-primary)] px-4 py-2 text-sm font-medium text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-60"
             >
               {saving ? "Guardando..." : "Guardar asistencia"}
             </button>

@@ -98,8 +98,8 @@ function abrirTabEstilo() {
 
 /** Click en la primera anotación de la lista lateral para seleccionarla. */
 function seleccionarPrimeraAnno() {
-  const list = screen.getByRole("list", { name: /Lista de anotaciones/i });
-  const item = list.querySelector('[role="listitem"]') as HTMLElement;
+  const list = screen.getByRole("listbox", { name: /Lista de anotaciones/i });
+  const item = list.querySelector('[role="option"]') as HTMLElement;
   fireEvent.click(item);
 }
 

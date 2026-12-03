@@ -163,7 +163,7 @@ export default function TheoryItemCard({ item, actionLabel, lectura }: TheoryIte
             {slides.length > 0 ? (
               <button
                 type="button"
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-md bg-[var(--c-primary)] px-3 py-1.5 text-xs font-medium text-[var(--c-text-on-dark)] hover:opacity-90"
+                className="flex-shrink-0 flex items-center gap-1.5 rounded-md bg-[var(--c-primary)] px-3 py-1.5 text-xs font-medium text-[var(--c-on-primary)] hover:opacity-90"
                 onClick={() => setPresenterOpen(true)}
               >
                 <Play size={12} />{t("theoryItemCard.presentar")}</button>

@@ -12,7 +12,7 @@ export function PdfBlockEditor({
   onUpdate: (patch: Record<string, unknown>) => void
 }) {
   return (
-    <div className="space-y-2" onClick={(e) => e.stopPropagation()}>
+    <div role="presentation" className="space-y-2" onClick={(e) => e.stopPropagation()}>
       <MediaUploader
         kind="pdf"
         currentUrl={block.url}

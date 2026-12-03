@@ -84,7 +84,7 @@ function Entregas({ tarea }: { tarea: Tarea }) {
                     className={campo} />
                 </label>
                 <button type="button" onClick={() => void guardar(f.entrega!.id)}
-                  className="rounded-lg bg-[var(--c-primary)] px-3 py-2 text-xs font-semibold text-white">
+                  className="rounded-lg bg-[var(--c-primary)] px-3 py-2 text-xs font-semibold text-[var(--c-on-primary)]">
                   {t("comun.guardar")}
                 </button>
               </div>
@@ -172,7 +172,7 @@ export default function ProfesorTareas() {
               <input type="number" min={1} value={form.puntajeMax} onChange={(e) => setForm({ ...form, puntajeMax: e.target.value })} className={campo} />
             </label>
           </div>
-          <button type="submit" className="rounded-lg bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white">
+          <button type="submit" className="rounded-lg bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)]">
             {t("tareas.crear")}
           </button>
           {error && <p role="alert" className="text-sm text-[var(--c-danger)]">{error}</p>}
@@ -197,7 +197,7 @@ export default function ProfesorTareas() {
                   {tarea.estado === "cerrada" ? t("tareas.reabrir") : t("tareas.cerrar")}
                 </button>
                 <button type="button" onClick={() => setAbierta(abierta === tarea.id ? null : tarea.id)}
-                  className="rounded-lg bg-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-white">
+                  className="rounded-lg bg-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-[var(--c-on-primary)]">
                   {abierta === tarea.id ? t("comun.ocultar") : t("tareas.verEntregas")}
                 </button>
               </div>

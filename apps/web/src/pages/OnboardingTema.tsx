@@ -13,8 +13,8 @@ const TEMAS_USER = [
     border: '#1e2140',
     text: '#e8eaf6',
     muted: '#8b8fa8',
-    primary: '#6c63ff',
-    preview: ['#0d0e1a', '#13152a', '#6c63ff'],
+    primary: '#9892ff',
+    preview: ['#0d0e1a', '#13152a', '#9892ff'],
   },
   {
     id: 'nocturno-vb',
@@ -25,8 +25,8 @@ const TEMAS_USER = [
     border: '#2a2a4a',
     text: '#e8e8ff',
     muted: '#8888bb',
-    primary: '#7c6fcd',
-    preview: ['#0d0d18', '#16162a', '#7c6fcd'],
+    primary: '#a39adc',
+    preview: ['#0d0d18', '#16162a', '#a39adc'],
   },
   {
     id: 'nocturno',
@@ -104,6 +104,15 @@ const TEMAS_USER = [
 
 const STORAGE_KEY = 'vb-theme';
 
+/** Texto sobre el acento: en los temas oscuros el acento es claro y el texto va con el color de la superficie. */
+function textoSobre(acento: string, superficie: string): string {
+  const lum = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  return lum(acento) > 0.3 && lum(superficie) < 0.2 ? superficie : "#ffffff";
+}
+
 export default function OnboardingTema() {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -140,8 +149,8 @@ export default function OnboardingTema() {
         {/* Encabezado */}
         <div className="text-center space-y-2">
           <div
-            className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto text-white text-sm font-bold mb-3"
-            style={{ background: tema.primary }}
+            className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto text-sm font-bold mb-3"
+            style={{ background: tema.primary, color: textoSobre(tema.primary, tema.surface) }}
           >
             VB
           </div>
@@ -204,8 +213,8 @@ export default function OnboardingTema() {
         {/* Botón continuar */}
         <button
           onClick={handleContinuar}
-          className="w-full py-3 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
-          style={{ background: tema.primary }}
+          className="w-full py-3 rounded-xl text-sm font-semibold transition-opacity hover:opacity-90"
+          style={{ background: tema.primary, color: textoSobre(tema.primary, tema.surface) }}
         >
           {t("onboardingTema.continuarCon")} {tema.name}
         </button>

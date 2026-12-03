@@ -340,7 +340,7 @@ export default function AlumnoEncuestas() {
                       )}
                       <button
                         type="button"
-                        className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+                        className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
                         onClick={() => handleVote(survey)}
                       >{t("alumnoEncuestas.votar")}</button>
                     </div>
