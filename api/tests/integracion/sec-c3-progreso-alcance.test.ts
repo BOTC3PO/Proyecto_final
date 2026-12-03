@@ -78,6 +78,12 @@ describe("escribir el progreso de otro alumno", () => {
   test("el personal de la escuela del alumno, el admin y el propio alumno sí", async () => {
     assert.equal((await escribir(tok(DOC_A, "TEACHER", ESC_A), ALU_A, "en_progreso")).status, 200);
     assert.equal((await escribir(tok(ADMIN, "ADMIN", null), ALU_A, "iniciado")).status, 200);
-    assert.equal((await escribir(tok(ALU_A, "STUDENT", ESC_A), ALU_A, "completado")).status, 200);
+    assert.equal((await escribir(tok(ALU_A, "STUDENT", ESC_A), ALU_A, "en_progreso")).status, 200);
+  });
+
+  test("Auditoría 11/2026: el propio alumno no se marca «completado»", async () => {
+    const r = await escribir(tok(ALU_A, "STUDENT", ESC_A), ALU_A, "completado");
+    assert.equal(r.status, 403);
+    assert.equal(estadoDe(), "iniciado");
   });
 });

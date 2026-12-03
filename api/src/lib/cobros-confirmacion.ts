@@ -111,17 +111,28 @@ export const confirmarPago = async (
   const nowIso = now();
   // El pago y la cuota cambian juntos: si el proceso se corta entre los dos, la cuota quedaba impaga con
   // el pago ya cobrado y el reintento veía "ya confirmado". Ahora o pasan los dos o ninguno.
-  const cuotaActualizada = await prisma.$transaction(async (tx) => {
-    const { count } = await tx.pago.updateMany({
-      where: { id: pago.id, estado: { not: "pagada" } },
-      data: { estado: "pagada", updatedAt: nowIso }
+  // La cuota también se reclama por estado: una ya pagada o anulada no se vuelve a saldar (antes un pago que
+  // había pasado a "fallida" después de cobrado volvía a confirmarse y asentaba una segunda comisión, y una
+  // cuota anulada podía quedar como pagada).
+  class SinCambio extends Error {}
+  const cuotaActualizada = await prisma
+    .$transaction(async (tx) => {
+      const cuotaTomada = await tx.cuotaAlumno.updateMany({
+        where: { id: cuota.id, estado: { notIn: ["pagada", "anulada"] } },
+        data: { estado: "pagada", updatedAt: nowIso }
+      });
+      if (cuotaTomada.count === 0) throw new SinCambio();
+      const { count } = await tx.pago.updateMany({
+        where: { id: pago.id, estado: { not: "pagada" } },
+        data: { estado: "pagada", updatedAt: nowIso }
+      });
+      if (count === 0) throw new SinCambio();
+      return tx.cuotaAlumno.findFirst({ where: { id: cuota.id } });
+    })
+    .catch((e: unknown) => {
+      if (e instanceof SinCambio) return null;
+      throw e;
     });
-    if (count === 0) return null;
-    return tx.cuotaAlumno.update({
-      where: { id: cuota.id },
-      data: { estado: "pagada", updatedAt: nowIso }
-    });
-  });
   if (!cuotaActualizada) {
     return { alreadyConfirmed: true, pago: { ...pago, estado: "pagada" }, cuota, transaccion: null };
   }

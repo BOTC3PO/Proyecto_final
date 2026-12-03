@@ -53,7 +53,7 @@ test("DIRECTIVO de la escuela puede setear su branding", async () => {
   assert.equal(body.branding.logoUrl, "https://cdn.example.com/logo.png");
   assert.equal(body.branding.colorPrimario, "#2563eb");
 
-  const getRes = await jsonRequest(baseUrl, "GET", `/api/escuelas/${ESCUELA}`, {});
+  const getRes = await jsonRequest(baseUrl, "GET", `/api/escuelas/${ESCUELA}`, { token });
   const getBody = getRes.body as { branding: Record<string, unknown> };
   assert.equal(getBody.branding.logoUrl, "https://cdn.example.com/logo.png");
 });

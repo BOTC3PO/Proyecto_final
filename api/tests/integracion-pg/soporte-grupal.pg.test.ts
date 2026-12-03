@@ -24,6 +24,7 @@ const ESC = `${p}-esc`;
 const PADRE = `${p}-padre`;
 const DIR = `${p}-dir`;
 const ADM = `${p}-adm`;
+const AJENO = `${p}-ajeno`;
 
 before(async () => {
   if (!habilitado) return;
@@ -34,8 +35,10 @@ before(async () => {
   const ahora = new Date().toISOString();
   await prisma.usuario.create({ data: { id: DIR, username: DIR, email: `${DIR}@pg.test`, fullName: "Dir", roles: ["DIRECTIVO"], createdAt: ahora, updatedAt: ahora } });
   await prisma.escuela.create({ data: { id: ESC, name: ESC, createdAt: ahora, estadoVerificacion: "verificada", directivoPrincipalId: DIR } });
-  for (const [id, roles] of [[ALU, ["USER"]], [PADRE, ["PARENT"]], [ADM, ["ADMIN"]]] as const) {
-    await prisma.usuario.create({ data: { id, username: id, email: `${id}@pg.test`, fullName: id, roles: [...roles], createdAt: ahora, updatedAt: ahora } });
+  // El principal acompaña el hilo solo si el alumno es de la escuela y él sigue siendo su directivo.
+  await prisma.usuario.update({ where: { id: DIR }, data: { escuelaId: ESC } });
+  for (const [id, roles] of [[ALU, ["USER"]], [PADRE, ["PARENT"]], [ADM, ["ADMIN"]], [AJENO, ["USER"]]] as const) {
+    await prisma.usuario.create({ data: { id, username: id, email: `${id}@pg.test`, fullName: id, roles: [...roles], createdAt: ahora, updatedAt: ahora, ...(id === ALU ? { escuelaId: ESC } : {}) } });
   }
   await prisma.progresoModuloVinculo.create({ data: { id: `${p}-v`, parentId: PADRE, childId: ALU, estado: "aprobado", createdAt: ahora, updatedAt: ahora } as never });
 });
@@ -62,6 +65,13 @@ test("participan admin, principal, alumno y padre vinculado; nadie más", opts, 
   const ids = await lib.participantesSoporte(hilo);
   for (const id of [ALU, ADM, DIR, PADRE]) assert.ok(ids.includes(id), id);
   assert.equal(await lib.esParticipanteSoporte(hilo, { id: `${p}-otro`, roles: ["USER"] }), false);
+});
+
+test("el principal no entra al hilo de alguien que no es de su escuela", opts, async () => {
+  const hilo = await lib.hiloSoporteDe(AJENO, ESC);
+  const ids = await lib.participantesSoporte(hilo);
+  assert.ok(ids.includes(ADM));
+  assert.ok(!ids.includes(DIR));
 });
 
 test("marcar leído en simultáneo deja una sola fila por persona", opts, async () => {

@@ -60,7 +60,8 @@ export default defineConfig({
       "/api": {
         // La API sirve https localmente cuando hay certs (mismo par mkcert
         // que arriba); secure:false porque es self-signed.
-        target: httpsConfig ? "https://localhost:5050" : "http://localhost:5050",
+        // En desarrollo, la API de pruebas (5151, base virtualbook_test), nunca la de producción (5050).
+        target: httpsConfig ? "https://localhost:5151" : "http://localhost:5151",
         changeOrigin: true,
         secure: false,
       },

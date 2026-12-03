@@ -3,6 +3,7 @@ import express, { Router } from "express";
 import { prisma } from "../lib/prisma";
 import { requireUser } from "../lib/user-auth";
 import { isStaffRole } from "../lib/authorization";
+import { hasRole } from "../lib/roles";
 
 export const blockDocuments = Router();
 
@@ -72,7 +73,18 @@ blockDocuments.post("/api/block-documents", requireUser, requireStaff, ...bodyLi
   }
 });
 
-blockDocuments.patch("/api/block-documents/:id", requireUser, requireStaff, ...bodyLimitMB(MAX_BODY_MB), async (req, res) => {
+// Los documentos no tienen dueño ni escuela y el editor nunca los modifica: cada guardado crea uno nuevo con
+// otro id. Modificar uno existente queda para el ADMIN; antes cualquier docente de cualquier escuela podía
+// sobrescribir el documento de otro conociendo su id (auditoría 11/2026).
+const requireAdminRol = (req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (!hasRole((req as { user?: { role?: string; roles?: string[] } }).user ?? null, "ADMIN")) {
+    res.status(403).json({ error: "Admin role required" });
+    return;
+  }
+  next();
+};
+
+blockDocuments.patch("/api/block-documents/:id", requireUser, requireAdminRol, ...bodyLimitMB(MAX_BODY_MB), async (req, res) => {
   try {
     const id = String(req.params.id ?? "");
     const existing = await prisma.bloqueJson.findFirst({ where: { id } });

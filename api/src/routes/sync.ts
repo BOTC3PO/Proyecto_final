@@ -3,6 +3,7 @@ import { Router } from "express";
 import { requireUser } from "../lib/user-auth";
 import { prisma } from "../lib/prisma";
 import { hasRole } from "../lib/roles";
+import { destinosVisiblesDeAvisos } from "../lib/avisos-destino";
 
 export const sync = Router();
 
@@ -102,7 +103,8 @@ sync.post("/api/sync/push", requireUser, async (req, res) => {
             where: { usuarioId: userId, moduloId },
           });
 
-          if ((existing as any)?.status === "completado" && status !== "completado") {
+          // «completado» lo decide la corrección en el servidor, no lo que manda el dispositivo (auditoría 11/2026).
+          if (status === "completado" || ((existing as any)?.status === "completado" && status !== "completado")) {
             // Conflicto — registrar y mantener server
             await prisma.syncConflicto.create({
               data: {
@@ -261,7 +263,10 @@ sync.get("/api/sync/pull/:aulaId", requireUser, async (req, res) => {
       const leidosIds = new Set(leidosSet.map((l) => l.avisoId));
 
       const todosAvisos = await prisma.aviso.findMany({
-        where: { escuelaId: aula.escuelaId },
+        where: {
+          escuelaId: aula.escuelaId,
+          OR: [{ destino: { in: destinosVisiblesDeAvisos(req.user as never) } }, { autorId: userId }],
+        },
         orderBy: { createdAt: "desc" },
         take: 20,
       });

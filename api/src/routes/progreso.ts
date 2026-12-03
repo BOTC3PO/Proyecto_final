@@ -1,3 +1,4 @@
+import { cargarMapaDependencias } from "../lib/mapa-dependencias";
 import { perteneceAEscuela } from "../lib/pertenece-escuela";
 import { hasRole } from "../lib/roles";
 import express, { Router } from "express";
@@ -90,6 +91,41 @@ const puedeTocarProgresoDe = async (req: express.Request, usuarioId: string, pro
   return !!escuela && (await perteneceAEscuela(escuela, usuarioId));
 };
 
+/**
+ * Auditoría 11/2026 — el progreso propio que manda el cliente no puede declarar el módulo completado (ni puntaje,
+ * intentos o fecha de finalización): eso sale de la corrección del cuestionario en el servidor o lo registra un
+ * docente. Antes un alumno se marcaba «completado» y salteaba los candados por dependencias. Tampoco puede
+ * apuntar a un módulo inexistente, a un aula de la que no es miembro, ni bajar un módulo ya completado.
+ * Devuelve el cambio permitido, o responde y devuelve null.
+ */
+async function acotarProgresoPropio(
+  res: express.Response,
+  usuarioId: string,
+  moduloId: string,
+  aulaId: string | undefined,
+  cambio: Record<string, unknown>
+): Promise<Record<string, unknown> | null> {
+  if (cambio.status === "completado") {
+    res.status(403).json({ error: "la finalización la registra la corrección del cuestionario", code: "COMPLETADO_SOLO_SERVIDOR" });
+    return null;
+  }
+  const { score: _score, attempts: _attempts, completedAt: _completedAt, ...resto } = cambio;
+  if (!(await prisma.modulo.findFirst({ where: { id: moduloId, isDeleted: { not: true } }, select: { id: true } }))) {
+    res.status(404).json({ error: "módulo no encontrado" });
+    return null;
+  }
+  if (aulaId && !(await prisma.claseMiembro.findFirst({ where: { claseId: aulaId, usuarioId } }))) {
+    res.status(403).json({ error: "no sos miembro de esa aula" });
+    return null;
+  }
+  const actual = await prisma.progresoModulo.findFirst({ where: { usuarioId, moduloId, ...(aulaId ? { aulaId } : {}) } });
+  if (actual?.status === "completado") {
+    res.status(409).json({ error: "el módulo ya está completado", code: "YA_COMPLETADO" });
+    return null;
+  }
+  return resto;
+}
+
 progreso.post(
   "/api/progreso",
   requireUser,
@@ -105,9 +141,14 @@ progreso.post(
         ...req.body,
         updatedAt: req.body?.updatedAt ?? new Date().toISOString()
       };
-      const parsed = ProgressSchema.parse(payload);
+      let parsed = ProgressSchema.parse(payload);
       if (!(await puedeTocarProgresoDe(req, parsed.usuarioId, authenticatedUserId))) {
         return res.status(403).json({ error: "forbidden" });
+      }
+      if (parsed.usuarioId === authenticatedUserId && !hasRole(req.user as never, "ADMIN")) {
+        const acotado = await acotarProgresoPropio(res, parsed.usuarioId, parsed.moduloId, parsed.aulaId, parsed);
+        if (!acotado) return;
+        parsed = acotado as typeof parsed;
       }
       if (parsed.aulaId) {
         const classroom = await prisma.clase.findFirst({ where: { id: parsed.aulaId }, select: { status: true } });
@@ -184,14 +225,7 @@ progreso.get("/api/progreso", requireUser, requirePolicy("progreso/read"), async
   // de este aula (`modules`, filtrado por `aulaId`) también puede
   // bloquear uno de acá; hace falta el universo completo de
   // dependencias, no sólo las del aula, para calcularlo bien.
-  const allDependenciesById = new Map(
-    (
-      await prisma.modulo.findMany({
-        where: { dependencies: { not: null } },
-        select: { id: true, dependencies: true }
-      })
-    ).map((m) => [m.id, parseModuleDependencies(m.dependencies)])
-  );
+  const allDependenciesById = await cargarMapaDependencias();
   const conOverride = await modulosConOverrideActivo(modules.map((m) => m.id), usuarioId);
   const unlocks = await Promise.all(
     modules.map(async (module) => {
@@ -432,14 +466,7 @@ progreso.get("/api/progreso/hijos", requireUser, async (req, res) => {
       })
     : [];
   const moduleMap = new Map(modules.map((module) => [module.id ?? "", module]));
-  const allDependenciesById: DependenciesById = new Map(
-    (
-      await prisma.modulo.findMany({
-        where: { dependencies: { not: null } },
-        select: { id: true, dependencies: true }
-      })
-    ).map((m) => [m.id, parseModuleDependencies(m.dependencies)])
-  );
+  const allDependenciesById: DependenciesById = await cargarMapaDependencias();
   const progressByChild = new Map<string, typeof progressItems>();
   for (const item of progressItems) {
     const list = progressByChild.get(item.usuarioId as string) ?? [];
@@ -536,14 +563,7 @@ progreso.get("/api/progreso/hijos/:id", requireUser, async (req, res) => {
       })
     : [];
   const moduleMap = new Map(modules.map((module) => [module.id ?? "", module]));
-  const allDependenciesById: DependenciesById = new Map(
-    (
-      await prisma.modulo.findMany({
-        where: { dependencies: { not: null } },
-        select: { id: true, dependencies: true }
-      })
-    ).map((m) => [m.id, parseModuleDependencies(m.dependencies)])
-  );
+  const allDependenciesById: DependenciesById = await cargarMapaDependencias();
   const completedSet = new Set(
     progress.filter((item) => item.status === "completado").map((item) => item.moduloId)
   );
@@ -609,7 +629,12 @@ progreso.patch(
       if (typeof req.body?.usuarioId === "string" && req.body.usuarioId !== usuarioId) {
         return res.status(403).json({ error: "forbidden" });
       }
-      const parsed = ProgressUpdateSchema.parse(req.body);
+      let parsed = ProgressUpdateSchema.parse(req.body);
+      if (!hasRole(req.user as never, "ADMIN")) {
+        const acotado = await acotarProgresoPropio(res, usuarioId, req.params.moduloId as string, aulaId ?? undefined, parsed);
+        if (!acotado) return;
+        parsed = acotado as typeof parsed;
+      }
       if (aulaId) {
         const classroom = await prisma.clase.findFirst({ where: { id: aulaId }, select: { status: true } });
         if (classroom && !assertClassroomWritable(res, classroom)) {

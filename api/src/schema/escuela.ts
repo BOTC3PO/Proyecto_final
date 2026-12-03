@@ -21,9 +21,15 @@ export const EscuelaPatchSchema = EscuelaSchema.pick({
 // PLAN-C §4 (ítem 29) — personalización por escuela. Colores en formato
 // libre (hex u otro) — no validamos el formato exacto, sólo longitud, para
 // no acoplar el backend a una paleta específica del front.
+// Imágenes de la escuela: solo https o un archivo subido a la plataforma (/api/media/...). Antes `url()`
+// aceptaba cualquier esquema (javascript:, data:) y el branding lo reciben todos los usuarios.
+const UrlImagen = z
+  .string()
+  .max(500)
+  .refine((v) => /^https:\/\/[^\s]+$/i.test(v) || /^\/api\/media\/[A-Za-z0-9._-]+$/.test(v), "La imagen tiene que ser https o un archivo subido");
 export const EscuelaBrandingSchema = z.object({
-  logoUrl: z.string().url().max(500).nullish(),
-  iconoUrl: z.string().url().max(500).nullish(),
+  logoUrl: UrlImagen.nullish(),
+  iconoUrl: UrlImagen.nullish(),
   colorPrimario: z.string().max(20).nullish(),
   colorSecundario: z.string().max(20).nullish()
 });

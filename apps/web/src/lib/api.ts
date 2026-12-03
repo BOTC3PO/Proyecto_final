@@ -1,7 +1,10 @@
+// Sin VITE_API_BASE_URL, el servidor de desarrollo usa la API de pruebas (puerto 5151, base virtualbook_test)
+// y no la de producción (5050): probar en local no debe tocar datos reales. La compilación de producción
+// define VITE_API_BASE_URL explícitamente (config/desplegar.sh).
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ??
   import.meta.env.VITE_API_URL ??
-  "http://localhost:5050";
+  (import.meta.env.DEV ? "http://localhost:5151" : "http://localhost:5050");
 
 const AUTH_TOKEN_STORAGE_KEY = "auth.token";
 const REFRESH_TOKEN_STORAGE_KEY = "auth.refreshToken";

@@ -12,6 +12,7 @@ import { requireUser } from "../lib/user-auth";
 import { EscuelaBrandingSchema, EscuelaPatchSchema, EscuelaSchema, EscuelaSolicitudSchema } from "../schema/escuela";
 import { sincronizarMembresia } from "../lib/memberships";
 import { recordAuditLog } from "../lib/audit-log";
+import { directivoVigente } from "../lib/escuela-verificacion";
 
 export const escuelas = Router();
 
@@ -261,17 +262,36 @@ escuelas.patch("/api/escuelas/:id/directivo-principal", requireAdmin, async (req
 });
 
 
+// Lo que ve cualquiera con sesión de una escuela. Los datos de alta (CUIT, domicilio, contacto), el principal,
+// la verificación, las comisiones y la mora son del panel de admin y de los directivos de esa escuela: antes
+// estos GET devolvían la fila entera de todas las escuelas a cualquier usuario.
+const CAMPOS_PUBLICOS = { id: true, name: true, code: true, branding: true } as const;
+const soloPublico = (fila: Record<string, unknown>) => ({ id: fila.id, name: fila.name, code: fila.code ?? null, branding: fila.branding });
+
+const veFilaCompleta = async (user: unknown, escuelaId: string): Promise<boolean> => {
+  const u = user as { id?: string; _id?: { toString?: () => string } | string; roles?: string[]; role?: string } | undefined;
+  if (hasRole(u as never, "ADMIN")) return true;
+  const id = u?.id ?? (typeof u?._id === "string" ? u._id : u?._id?.toString?.());
+  return !!id && !!(await directivoVigente({ id, roles: u?.roles, role: u?.role }, escuelaId));
+};
+
 escuelas.get("/api/escuelas", requireUser, async (req, res) => {
   const limit = clampLimit(getQueryString(req.query.limit));
   const offset = Number(getQueryString(req.query.offset) ?? 0);
   const skip = Number.isNaN(offset) || offset < 0 ? 0 : offset;
+  const admin = hasRole(req.user as never, "ADMIN");
   const items = await prisma.escuela.findMany({
     where: { isDeleted: { not: true } },
+    ...(admin ? {} : { select: CAMPOS_PUBLICOS }),
     skip,
     take: limit,
     orderBy: { createdAt: "desc" }
   });
-  res.json({ items: items.map((i) => ({ ...i, branding: parseBranding(i.branding) })), limit, offset: skip });
+  res.json({
+    items: items.map((i) => ({ ...(admin ? i : soloPublico(i)), branding: parseBranding(i.branding) })),
+    limit,
+    offset: skip
+  });
 });
 
 escuelas.get("/api/escuelas/code/:code", async (req, res) => {
@@ -283,14 +303,16 @@ escuelas.get("/api/escuelas/code/:code", async (req, res) => {
   res.json({ id: escuela.id, name: escuela.name });
 });
 
-escuelas.get("/api/escuelas/:id", async (req, res) => {
+escuelas.get("/api/escuelas/:id", requireUser, async (req, res) => {
   const rawId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
   if (!toObjectId(rawId)) return res.status(400).json({ error: "invalid id" });
+  const completa = await veFilaCompleta(req.user, rawId);
   const item = await prisma.escuela.findFirst({
-    where: { id: rawId, isDeleted: { not: true } }
+    where: { id: rawId, isDeleted: { not: true } },
+    ...(completa ? {} : { select: CAMPOS_PUBLICOS })
   });
   if (!item) return res.status(404).json({ error: "not found" });
-  res.json({ ...item, branding: parseBranding(item.branding) });
+  res.json({ ...(completa ? item : soloPublico(item)), branding: parseBranding(item.branding) });
 });
 
 // PLAN-C §4 (ítem 29) — personalización por escuela: logo/ícono/colores.

@@ -1,3 +1,4 @@
+import { cargarMapaDependencias } from "../lib/mapa-dependencias";
 import express, { Router } from "express";
 import { randomUUID } from "crypto";
 import { prisma } from "../lib/prisma";
@@ -579,14 +580,7 @@ modulos.get("/api/modulos/:id", requireUser, async (req, res) => {
       const completedModuleIds = new Set(completedRows.map((r) => r.moduloId));
       // FIX-DEPENDENCIAS-UNLOCKS — un "unlocks" declarado desde CUALQUIER
       // otro módulo puede bloquear a éste.
-      const allDependenciesById = new Map(
-        (
-          await prisma.modulo.findMany({
-            where: { dependencies: { not: null } },
-            select: { id: true, dependencies: true },
-          })
-        ).map((m) => [m.id, parseModuleDependencies(m.dependencies)])
-      );
+      const allDependenciesById = await cargarMapaDependencias();
       const lock = computeModuleLock(
         item.id,
         parseModuleDependencies(item.dependencies),
@@ -798,10 +792,15 @@ modulos.get("/api/modulos/:id", requireUser, async (req, res) => {
  *
  * Retorna `{ newId, createdAt }` con el id del módulo clonado.
  */
+const escuelaDeQuienCopia = (req: { user?: unknown }): string | null => {
+  const u = req.user as { schoolId?: string | null; escuelaId?: string | null } | undefined;
+  return (typeof u?.schoolId === "string" && u.schoolId) || (typeof u?.escuelaId === "string" && u.escuelaId) || null;
+};
+
 async function cloneModuloDeep(
   sourceId: string,
   newOwnerId: string,
-  opts: { appendCopiaSuffix?: boolean } = { appendCopiaSuffix: true },
+  opts: { appendCopiaSuffix?: boolean; newSchoolId?: string | null } = { appendCopiaSuffix: true },
 ): Promise<{ newId: string; createdAt: string }> {
   const source = await prisma.modulo.findFirst({
     where: { id: sourceId, isDeleted: { not: true } },
@@ -853,8 +852,10 @@ async function cloneModuloDeep(
           ? `${source.titulo} (copia)`
           : source.titulo,
         descripcion: source.descripcion ?? null,
-        visibility: source.visibility,
-        schoolId: source.schoolId,
+        // La copia es de quien copia: queda en SU escuela. Antes heredaba la escuela del original y una
+        // copia "solo escuela" aparecía en el catálogo de otra escuela. Sin escuela, pasa a privada.
+        visibility: source.visibility === "escuela" && !opts.newSchoolId ? "privado" : source.visibility,
+        schoolId: opts.newSchoolId ?? null,
         ownerUserId: newOwnerId,
         teoriaId: source.teoriaId,
         tuesdayDocId: source.tuesdayDocId,
@@ -969,6 +970,7 @@ modulos.post(
 
       const { newId, createdAt } = await cloneModuloDeep(sourceId, requesterId, {
         appendCopiaSuffix: true,
+        newSchoolId: escuelaDeQuienCopia(req),
       });
 
       // Auditoria fuera de la transaccion (no bloquea si falla).
@@ -1042,6 +1044,11 @@ modulos.post("/api/modulos", requireUser, ...bodyLimitMB(ENV.MAX_PAGE_MB), async
       const escuelaActor = actor.schoolId ?? null;
       if (parsed.createdBy !== resolveRequesterId(actor)) {
         return res.status(403).json({ error: "forbidden: el autor debe ser quien crea el módulo" });
+      }
+      // Los ids `economia_*` son de la plataforma (interruptores globales de la economía): no se reservan
+      // desde una escuela.
+      if (parsed.id.startsWith("economia_")) {
+        return res.status(403).json({ error: "forbidden: ese identificador está reservado" });
       }
       if (parsed.schoolId && parsed.schoolId !== escuelaActor) {
         return res.status(403).json({ error: "forbidden: la escuela del módulo debe ser la tuya" });
@@ -1579,6 +1586,7 @@ modulos.put("/api/modulos/:id", requireUser, ...bodyLimitMB(ENV.MAX_PAGE_MB), as
     ) {
       const { newId } = await cloneModuloDeep(targetId, userIdForCow, {
         appendCopiaSuffix: false,
+        newSchoolId: escuelaDeQuienCopia(req),
       });
       // WO-13 — auditoría. Diferenciamos del duplicar explícito
       // (`trigger: "cow"`) para que la traza refleje que fue un
@@ -1679,6 +1687,7 @@ modulos.patch("/api/modulos/:id", requireUser, ...bodyLimitMB(ENV.MAX_PAGE_MB), 
     ) {
       const { newId } = await cloneModuloDeep(targetId, userIdForCow, {
         appendCopiaSuffix: false,
+        newSchoolId: escuelaDeQuienCopia(req),
       });
       await recordAuditLog({
         actorId: userIdForCow,

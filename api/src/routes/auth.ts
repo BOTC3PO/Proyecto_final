@@ -196,6 +196,10 @@ auth.post("/api/auth/bootstrap-admin", async (req, res) => {
 });
 
 auth.post("/api/admins", requireAdmin, async (req, res) => {
+  // Crear un ADMIN es dar el rol ADMIN: mismo candado que PATCH /api/admin/usuarios/:id/rol.
+  if (!(res.locals.adminUser as { esAdminPrincipal?: boolean } | undefined)?.esAdminPrincipal) {
+    return res.status(403).json({ error: "Solo el administrador principal puede crear administradores." });
+  }
   try {
     const parsed = CreateAdminSchema.parse(req.body ?? {});
     const now = new Date().toISOString();
@@ -1299,9 +1303,17 @@ auth.post("/api/auth/rol-alumno", requireUser, async (req, res) => {
     return res.status(409).json({ error: "la cuenta no tiene escuela asignada" });
   }
 
-  const yaEra = await prisma.membresia.findFirst({
-    where: { usuarioId: userId, escuelaId: usuario.escuelaId, rol: "STUDENT", estado: "activa" }
-  });
+  // Solo dentro de una escuela de la que hoy se es parte, y sin reactivar un rol de alumno dado de baja:
+  // `usuarios.escuelaId` no se limpia al revocar, así que por sí solo no prueba pertenencia.
+  const membresias = await prisma.membresia.findMany({ where: { usuarioId: userId, escuelaId: usuario.escuelaId } });
+  if (!membresias.some((m) => m.estado === "activa")) {
+    return res.status(409).json({ error: "no tenés una membresía activa en esa escuela" });
+  }
+  const comoAlumno = membresias.find((m) => m.rol === "STUDENT");
+  if (comoAlumno && comoAlumno.estado !== "activa") {
+    return res.status(409).json({ error: "tu rol de alumno en esa escuela está dado de baja" });
+  }
+  const yaEra = comoAlumno?.estado === "activa";
   await sincronizarMembresia({
     usuarioId: userId,
     escuelaId: usuario.escuelaId,

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { Router } from "express";
+import { perteneceAEscuela } from "../lib/pertenece-escuela";
 import { prisma } from "../lib/prisma";
 import { validarCuerpo } from "../lib/validar";
 import { CuotaCheckoutSchema, DelegacionCobrosSchema, CryptomusHabilitarSchema } from "../schema/escrituras";
@@ -13,6 +14,7 @@ import { ENV } from "../lib/env";
 import { getProvider } from "../lib/pasarelas";
 import { accessTokenDesdeCredenciales } from "../lib/mercadopago-oauth";
 import { confirmarPago } from "../lib/cobros-confirmacion";
+import { accessTokenDelVendedor } from "../lib/pasarelas/reconciliacion";
 import { enviarPush } from "../lib/push";
 import { filtroTitular, titularDeCobro } from "../lib/pasarelas/titular";
 import { CobroCreateSchema, CobroPublicarSchema, ConfigCobrosEscuelaSchema } from "../schema/cobros";
@@ -218,6 +220,22 @@ cobros.post("/api/cobros/:id/publicar", requireUser, async (req, res) => {
   const parsed = CobroPublicarSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: "payload inválido", issues: parsed.error.issues });
+  }
+
+  // Los destinatarios tienen que ser de la escuela del cobro: un aula de otra escuela o un alumno ajeno
+  // rechazan el pedido entero (sin crear nada ni revelar nombres).
+  const ajenos: string[] = [];
+  for (const alumnoId of new Set(parsed.data.alumnoIds ?? [])) {
+    if (!(await perteneceAEscuela(cobro.escuelaId, alumnoId))) ajenos.push(alumnoId);
+  }
+  if (parsed.data.aulaId) {
+    const aula = await prisma.clase.findFirst({ where: { id: parsed.data.aulaId, isDeleted: { not: true } } });
+    if (!aula || aula.escuelaId !== cobro.escuelaId) {
+      return res.status(422).json({ error: "el aula no es de la escuela del cobro", code: "DESTINATARIO_AJENO" });
+    }
+  }
+  if (ajenos.length) {
+    return res.status(422).json({ error: "hay alumnos que no son de la escuela del cobro", code: "DESTINATARIO_AJENO" });
   }
 
   const alumnoIds = new Set<string>(parsed.data.alumnoIds ?? []);
@@ -653,20 +671,39 @@ cobros.post("/api/pasarelas/webhook/:provider", async (req, res) => {
   });
   if (!pago) return res.status(404).json({ error: "pago no encontrado para ese providerRef" });
 
-  if (evento.estado === "pagada") {
-    const cuota = await prisma.cuotaAlumno.findFirst({ where: { pagoId: pago.id } });
-    const cobro = cuota ? await prisma.cobroEscuela.findFirst({ where: { id: cuota.cobroId } }) : null;
+  const cuota = await prisma.cuotaAlumno.findFirst({ where: { pagoId: pago.id } });
+  const cobro = cuota ? await prisma.cobroEscuela.findFirst({ where: { id: cuota.cobroId } }) : null;
+  // Mercado Pago firma solo el id del aviso, no el cuerpo: el estado y el monto se consultan a la pasarela con
+  // el token del vendedor de ESTE cobro. Antes se tomaban del cuerpo y un aviso firmado para otro pago podía
+  // saldar cualquier cuota. Si no se puede consultar, queda para la reconciliación.
+  let estado = evento.estado;
+  let montoReportado = evento.montoBruto;
+  if (adapter.consultarPago) {
+    const accessToken = cobro && adapter.nombre === "mercadopago" ? await accessTokenDelVendedor(cobro) : null;
+    let consulta: Awaited<ReturnType<NonNullable<typeof adapter.consultarPago>>> = null;
+    try {
+      consulta = await adapter.consultarPago(pago.providerRef ?? evento.providerRef, { accessToken });
+    } catch {
+      consulta = null;
+    }
+    if (!consulta) return res.json({ ok: true, pendiente: true });
+    estado = consulta.estado;
+    montoReportado = consulta.monto;
+  }
+
+  if (estado === "pagada") {
     if (cuota && cobro) {
-      // `montoBruto` es lo que la pasarela dice haber cobrado — si no
+      // `montoReportado` es lo que la pasarela dice haber cobrado — si no
       // llega a `cuota.montoFinal`, confirmarPago manda el pago a
       // revisión en vez de saldar la cuota (pago parcial).
       await confirmarPago(pago, cuota, cobro, {
-        montoReportado: evento.montoBruto,
+        montoReportado,
         actorId: `system:webhook:${adapter.nombre}`
       });
     }
-  } else if (evento.estado === "fallida") {
-    await prisma.pago.update({ where: { id: pago.id }, data: { estado: "fallida", updatedAt: now() } });
+  } else if (estado === "fallida") {
+    // Solo un pago todavía abierto pasa a fallida: uno ya cobrado o en revisión no se baja.
+    await prisma.pago.updateMany({ where: { id: pago.id, estado: { in: ["pendiente", "en_proceso"] } }, data: { estado: "fallida", updatedAt: now() } });
   }
 
   res.json({ ok: true });
@@ -685,7 +722,7 @@ cobros.patch("/api/escuelas/:escuelaId/delegacion-cobros", requireUser, async (r
   if (!delegacion) return;
   const { usuarioId, puedeCobrar } = delegacion;
 
-  if (!(await esDirectivoPrincipal(user, escuelaId))) {
+  if (!puedeGestionarEscuela(user, escuelaId) || !(await esDirectivoPrincipal(user, escuelaId))) {
     return res.status(403).json({
       error: "sólo el directivo principal delega cobros",
       code: "SOLO_DIRECTIVO_PRINCIPAL"
@@ -748,7 +785,7 @@ cobros.patch("/api/escuelas/:escuelaId/cryptomus", requireUser, async (req, res)
 cobros.get("/api/escuelas/:escuelaId/directivos", requireUser, async (req, res) => {
   const user = req.user as ReqUser | undefined;
   const escuelaId = req.params.escuelaId as string;
-  if (!(await esDirectivoPrincipal(user, escuelaId))) {
+  if (!puedeGestionarEscuela(user, escuelaId) || !(await esDirectivoPrincipal(user, escuelaId))) {
     return res.status(403).json({
       error: "sólo el directivo principal ve la delegación",
       code: "SOLO_DIRECTIVO_PRINCIPAL"
