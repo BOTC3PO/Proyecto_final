@@ -105,6 +105,14 @@
       "motivo": "Herramienta de línea de comandos de Prisma (migraciones/generación), no corre en el servidor ni procesa pedidos.",
       "revisado": "2026-10-12"
     },
+    "GHSA-ghv9-86vm-4v8m": {
+      "paquete": "cross-spawn",
+      "severidad": "critical",
+      "titulo": "cross-spawn: Command injection on Windows when spawning batch files",
+      "ruta": "api>prisma>@prisma/dev>foreground-child>cross-spawn",
+      "motivo": "Solo afecta a Windows al lanzar archivos .bat/.cmd, y llega por la herramienta de línea de comandos de Prisma, que corre en el servidor Linux y en la CI, sin procesar pedidos. La corrección (7.1.0) salió el 28/11/2026 con tres versiones en un día: actualizar con un override cuando tenga dos semanas.",
+      "revisado": "2026-12-03"
+    },
     "GHSA-jqff-g426-hqxp": {
       "paquete": "fast-uri",
       "severidad": "high",
