@@ -8,7 +8,7 @@
  * de la verdad para cualquier selector, presente o futuro.
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { ThemeProvider, useTheme } from "../ThemeContext";
 
 vi.mock("../../auth/use-auth", () => ({
@@ -63,6 +63,9 @@ describe("ThemeContext — no se puede activar un tema de pago sin comprarlo", (
     ]);
     renderProbe();
     await waitFor(() => expect(mockFetchMisItems).toHaveBeenCalled());
+    // Que la lista de compras ya esté aplicada antes del clic: si no, en una máquina lenta el clic llega
+    // primero, el tema todavía figura como no comprado y la prueba falla sin que el código esté mal.
+    await act(async () => { await mockFetchMisItems.mock.results[0].value; });
 
     fireEvent.click(screen.getByText("activar aurora"));
 
