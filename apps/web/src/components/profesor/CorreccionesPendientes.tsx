@@ -111,7 +111,7 @@ function ItemCorreccion({
           type="button"
           onClick={guardar}
           disabled={!valid || saving}
-          className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-40"
+          className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-sm font-medium text-[var(--c-on-primary)] disabled:opacity-40"
         >
           {saving ? "Guardando…" : "Guardar corrección"}
         </button>

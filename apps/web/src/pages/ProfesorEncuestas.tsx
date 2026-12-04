@@ -369,7 +369,7 @@ export default function ProfesorEncuestas() {
 
             <button
               type="submit"
-              className="rounded-md bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-md bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!canSubmit}
             >{t("profesorEncuestas.guardarEncuesta")}</button>
           </form>

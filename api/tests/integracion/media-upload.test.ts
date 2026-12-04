@@ -384,3 +384,32 @@ test("subidas simultáneas: pasado el máximo por cuenta, la siguiente responde 
   await new Promise((r) => setTimeout(r, 100));
   assert.equal((await uploadRaw(token, fakePng(), "image/png", "image")).status, 201);
 });
+
+// ── Subtítulos WebVTT para los videos (accesibilidad) ──
+
+test("subtítulos: un WebVTT válido se sube y se sirve como text/vtt", async () => {
+  const token = tokenFor({ id: "profe-1", role: "TEACHER", schoolId: "esc-1" });
+  const vtt = Buffer.from("WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nHola, ¿cómo están?\n", "utf8");
+  const r = await uploadRaw(token, vtt, "text/vtt", "subtitulos");
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  const url = (r.body as { url: string }).url;
+  assert.match(url, /^\/api\/media\/[a-f0-9]{32}\.vtt$/);
+  const get = await fetch(`${baseUrl}${url}`);
+  assert.match(String(get.headers.get("content-type")), /^text\/vtt/);
+  assert.equal(get.headers.get("x-content-type-options"), "nosniff");
+});
+
+test("subtítulos: con BOM también; sin la cabecera WEBVTT, con bytes nulos o binario no", () => {
+  const conBom = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from("WEBVTT\n\n")]);
+  assert.equal(inspectMediaUpload(conBom, "text/vtt", "subtitulos").ok, true);
+  for (const malo of [
+    Buffer.from("1\n00:00:00,000 --> 00:00:01,000\nhola\n"),
+    Buffer.from("WEBVTTX\n"),
+    Buffer.concat([Buffer.from("WEBVTT\n"), Buffer.from([0x00, 0x41])]),
+    Buffer.concat([Buffer.from("WEBVTT\n"), Buffer.from([0xff, 0xfe, 0xfd])]),
+    Buffer.from("<html><script>alert(1)</script>"),
+  ]) {
+    assert.equal(inspectMediaUpload(malo, "text/vtt", "subtitulos").ok, false, malo.toString("latin1").slice(0, 20));
+  }
+  assert.equal(inspectMediaUpload(Buffer.from("WEBVTT\n"), "text/html", "subtitulos").ok, false);
+});

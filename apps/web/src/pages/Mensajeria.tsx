@@ -1,3 +1,4 @@
+import { cerrarSiEsElFondo } from "../lib/teclado";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../auth/use-auth";
 import { useIsStaff } from "../auth/use-roles";
@@ -431,7 +432,7 @@ export default function Mensajeria() {
                         <button
                           disabled={enviando || !nuevoMsg.trim()}
                           onClick={handleNuevoMensaje}
-                          className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40 transition-opacity"
+                          className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-40 transition-opacity"
                         >
                           {enviando ? t("quizAttempt.enviando") : t("mensajeria.enviar")}
                         </button>
@@ -472,7 +473,7 @@ export default function Mensajeria() {
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium text-[var(--c-text)] truncate">{h.otroNombre}</p>
                     {h.noLeidos > 0 && (
-                      <span className="text-[10px] font-bold rounded-full bg-[var(--c-primary)] text-white px-1.5 py-0.5 flex-shrink-0">
+                      <span className="text-[10px] font-bold rounded-full bg-[var(--c-primary)] text-[var(--c-on-primary)] px-1.5 py-0.5 flex-shrink-0">
                         {h.noLeidos}
                       </span>
                     )}
@@ -499,7 +500,7 @@ export default function Mensajeria() {
                         <div key={m.id} className={`flex ${esMio ? "justify-end" : "justify-start"}`}>
                           <div className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
                             esMio
-                              ? "bg-[var(--c-primary)] text-white rounded-br-sm"
+                              ? "bg-[var(--c-primary)] text-[var(--c-on-primary)] rounded-br-sm"
                               : "bg-[var(--c-bg)] text-[var(--c-text)] border border-[var(--c-border)] rounded-bl-sm"
                           }`}>
                             {!esMio && m.sender_nombre && (
@@ -547,7 +548,7 @@ export default function Mensajeria() {
                       type="button"
                       disabled={enviando || !body.trim()}
                       onClick={handleEnviar}
-                      className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 hover:opacity-90 transition-opacity"
+                      className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] disabled:opacity-40 hover:opacity-90 transition-opacity"
                     >
                       {enviando ? "..." : t("mensajeria.enviar")}
                     </button>
@@ -607,7 +608,7 @@ export default function Mensajeria() {
                   <button
                     disabled={publicando || !avisoTitulo.trim() || !avisoCuerpo.trim()}
                     onClick={handlePublicarAviso}
-                    className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 hover:opacity-90 transition-opacity"
+                    className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] disabled:opacity-40 hover:opacity-90 transition-opacity"
                   >
                     {publicando ? t("mensajeria.publicando") : t("mensajeria.publicar")}
                   </button>
@@ -683,15 +684,16 @@ export default function Mensajeria() {
             cuando `avisoEdit` no es null. */}
         {avisoEdit && (
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="aviso-editar-titulo"
+            role="presentation"
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
-            onClick={cerrarEditarAviso}
+            onClick={cerrarSiEsElFondo(cerrarEditarAviso)}
+            onKeyDown={(e) => { if (e.key === "Escape") cerrarEditarAviso(); }}
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="aviso-editar-titulo"
               className="w-full max-w-md rounded-xl bg-[var(--c-surface)] border border-[var(--c-border)] p-5 shadow-xl"
-              onClick={(e) => e.stopPropagation()}
             >
               <h3
                 id="aviso-editar-titulo"
@@ -741,7 +743,7 @@ export default function Mensajeria() {
                   <button
                     type="submit"
                     disabled={avisoEditSaving || !avisoEditTitulo.trim() || !avisoEditCuerpo.trim()}
-                    className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+                    className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
                   >
                     {avisoEditSaving ? t("comun.guardando2") : t("comun.guardarCambios")}
                   </button>

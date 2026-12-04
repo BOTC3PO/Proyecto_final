@@ -606,7 +606,7 @@ export function TizaQuestionCard({
       >
         <Eyebrow>{enunciadosActive ? t("tizaEditor.enunciadoVariantes") : t("plantillaEditorTiza.enunciado")}</Eyebrow>
         {enunciadosActive ? (
-          <div onClick={(e) => e.stopPropagation()}>
+          <div role="presentation" onClick={(e) => e.stopPropagation()}>
             {enunciadosItems.map((item, i) => (
               <div
                 key={i}

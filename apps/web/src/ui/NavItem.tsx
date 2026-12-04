@@ -60,7 +60,7 @@ const SIDEBAR_BASE: CSSProperties = {
 
 function horizontalStyle(isActive: boolean, hovered: boolean): CSSProperties {
   if (isActive) {
-    return { background: "var(--c-primary)", color: "var(--c-text-on-dark)" };
+    return { background: "var(--c-primary)", color: "var(--c-on-primary)" };
   }
   return {
     background: hovered ? "var(--c-hover)" : "transparent",

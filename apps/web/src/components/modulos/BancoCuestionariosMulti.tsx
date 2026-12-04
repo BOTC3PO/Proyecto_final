@@ -251,7 +251,7 @@ export default function BancoCuestionariosMulti({
                   onClick={() => setSelMode(m)}
                   className={`rounded px-2 py-1 text-[10px] border transition-colors ${
                     selMode === m
-                      ? "bg-[var(--c-primary)] text-white border-[var(--c-primary)]"
+                      ? "bg-[var(--c-primary)] text-[var(--c-on-primary)] border-[var(--c-primary)]"
                       : "border-[var(--c-border)] text-[var(--c-muted)] hover:bg-[var(--c-bg)]"
                   }`}
                 >
@@ -277,7 +277,7 @@ export default function BancoCuestionariosMulti({
           <button
             type="button"
             onClick={handleConfirm}
-            className="w-full rounded-lg bg-[var(--c-primary)] py-1.5 text-xs font-semibold text-white hover:opacity-90 transition-opacity"
+            className="w-full rounded-lg bg-[var(--c-primary)] py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
           >{t("bancoCuestionariosMulti.importarAlCuestionario")}</button>
         </div>
       )}

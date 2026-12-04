@@ -58,7 +58,7 @@ function variantStyle(variant: ButtonVariant, pressed: boolean): CSSProperties {
     case "primary":
       return {
         background: "var(--c-primary)",
-        color: "var(--c-text-on-dark)",
+        color: "var(--c-on-primary)",
         borderColor: "var(--c-primary)",
       };
     case "ghost":

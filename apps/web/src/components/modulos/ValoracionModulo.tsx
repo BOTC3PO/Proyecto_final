@@ -28,7 +28,7 @@ export default function ValoracionModulo({ moduloId }: { moduloId: string }) {
   return (
     <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
       {v.puedeValorar && (
-        <span role="radiogroup" aria-label={t("valoracion.tuValoracion")} className="flex" onMouseLeave={() => setHover(null)}>
+        <span role="radiogroup" tabIndex={-1} aria-label={t("valoracion.tuValoracion")} className="flex" onMouseLeave={() => setHover(null)}>
           {[1, 2, 3, 4, 5].map((n) => (
             <button key={n} type="button" role="radio" aria-checked={v.mia === n} aria-label={`${n}`}
               onMouseEnter={() => setHover(n)} onClick={() => void valorar(n)}

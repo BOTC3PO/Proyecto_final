@@ -233,7 +233,7 @@ export default function ModulosList() {
   ];
 
   return (
-    <main
+    <div className="page-main"
       style={{
         minHeight: "100vh",
         background: "var(--c-bg)",
@@ -354,7 +354,7 @@ export default function ModulosList() {
                     borderRadius: "var(--r-md)",
                     fontSize: "var(--text-sm)",
                     fontWeight: "var(--fw-semibold)",
-                    color: "var(--c-text-on-dark)",
+                    color: "var(--c-on-primary)",
                     background: "var(--c-primary)",
                     textDecoration: "none",
                   }}
@@ -674,6 +674,6 @@ export default function ModulosList() {
           />
         )}
       </div>
-    </main>
+    </div>
   );
 }

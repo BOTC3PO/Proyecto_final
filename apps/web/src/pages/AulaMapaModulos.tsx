@@ -45,7 +45,7 @@ export default function AulaMapaModulosPage() {
   }, [aulaId, t]);
 
   return (
-    <main
+    <div className="page-main"
       style={{
         minHeight: "100vh",
         background: "var(--c-bg)",
@@ -123,6 +123,6 @@ export default function AulaMapaModulosPage() {
           </>
         )}
       </div>
-    </main>
+    </div>
   );
 }

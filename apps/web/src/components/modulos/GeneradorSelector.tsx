@@ -151,7 +151,7 @@ export default function GeneradorSelector({
               }}
               className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 selectedMateria === m
-                  ? "bg-[var(--c-primary)] border-[var(--c-primary)] text-white"
+                  ? "bg-[var(--c-primary)] border-[var(--c-primary)] text-[var(--c-on-primary)]"
                   : "bg-[var(--c-surface)] border-[var(--c-border)] text-[var(--c-muted)] hover:bg-[var(--c-bg)]"
               }`}
             >
@@ -179,7 +179,7 @@ export default function GeneradorSelector({
                 }}
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                   selectedGeneratorId === g.id
-                    ? "bg-[var(--c-primary)] border-[var(--c-primary)] text-white"
+                    ? "bg-[var(--c-primary)] border-[var(--c-primary)] text-[var(--c-on-primary)]"
                     : "bg-[var(--c-surface)] border-[var(--c-border)] text-[var(--c-muted)] hover:bg-[var(--c-bg)]"
                 }`}
               >
@@ -326,7 +326,7 @@ export default function GeneradorSelector({
                     onClick={() => setDificultad(opt.value)}
                     className={`rounded-md border px-2 py-1 text-xs transition-colors ${
                       dificultad === opt.value
-                        ? "bg-[var(--c-primary)] border-[var(--c-primary)] text-white"
+                        ? "bg-[var(--c-primary)] border-[var(--c-primary)] text-[var(--c-on-primary)]"
                         : "bg-[var(--c-surface)] border-[var(--c-border)] text-[var(--c-muted)] hover:bg-[var(--c-bg)]"
                     }`}
                   >
@@ -377,7 +377,7 @@ export default function GeneradorSelector({
               type="button"
               disabled={!canGenerate || isGenerating}
               onClick={() => onGenerate(buildConfig())}
-              className="rounded-lg bg-[var(--c-primary)] px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+              className="rounded-lg bg-[var(--c-primary)] px-4 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
               {isGenerating ? "Generando..." : `Generar ${cantidad} preguntas`}
             </button>

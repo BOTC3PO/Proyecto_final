@@ -45,6 +45,9 @@
 
 /* ── Tokens derivados de a11y (mismo en todos los temas) ── */
 :root {
+  /* Texto sobre un fondo de acento (botones primarios, ítem activo). En los temas claros el acento es
+     oscuro y el texto claro; en los oscuros el acento es claro/pastel y el texto va oscuro (ver abajo). */
+  --c-on-primary: var(--c-text-on-dark, #ffffff);
   /* Texto terciario para hints, no usar para texto crítico */
   --c-text-3: color-mix(in srgb, var(--c-muted) 75%, transparent);
 
@@ -215,7 +218,7 @@
   --c-border:   #2a2a4a;
   --c-text:     #e8e8ff;
   --c-muted:    #8888bb;
-  --c-primary:  #7c6fcd;
+  --c-primary:  #a39adc;
   --c-accent:   #5b8dee;
   --c-success:  #34d399;
   --c-warning:  #fbbf24;
@@ -301,7 +304,7 @@
    WO-V1: paleta exacta del prototipo mapeada a --c-*.
    Como el sistema de acentos (data-accent) sobreescribe
    --c-primary/--c-accent/--c-accent-soft, el --c-accent de
-   acá es el default "azul" (#2f6df6) que data-accent="azul"
+   acá es el default "azul" (#2b68f0) que data-accent="azul"
    también fija. Coherente por construcción.
    ═══════════════════════════════════════════════════════════ */
 
@@ -312,8 +315,8 @@
   --c-border:   #e4e8ef;   /* border                        */
   --c-text:     #191d24;   /* fg                            */
   --c-muted:    #5a6473;   /* fg-2                          */
-  --c-primary:  #2f6df6;   /* accent (azul, default)        */
-  --c-accent:   #2f6df6;   /* accent (azul, default)        */
+  --c-primary:  #2b68f0;   /* accent (azul, default)        */
+  --c-accent:   #2b68f0;   /* accent (azul, default)        */
   --c-success:  #16a34a;
   --c-warning:  #d97706;
   --c-danger:   #dc2626;
@@ -333,10 +336,10 @@
   --c-text-3:       #98a2b2;   /* fg-3 del prototipo           */
   --c-text-on-dark: #faf9f6;
   --c-border-strong:#c9d0db;
-  --c-focus-ring:   #2f6df6;
+  --c-focus-ring:   #2b68f0;
 
   /* acento (azul default) */
-  --c-accent-soft:  #2f6df61f;  /* accent @ 12% — accent-weak   */
+  --c-accent-soft:  #2b68f01f;  /* accent @ 12% — accent-weak   */
   --c-accent-fg:    #ffffff;    /* accent-fg                    */
 
   /* estados + soft + info */
@@ -420,10 +423,12 @@
    Bosque, Vibrante, etc. mostraban azul en vez de su color de tema).
    ═══════════════════════════════════════════════════════════ */
 
+/* Acentos ajustados para que el texto claro de los botones cumpla WCAG AA (≥4,5:1): azul #2f6df6→#2b68f0,
+   naranja #e0532f→#c8461f, verde #0e9f6e→#047857. */
 [data-accent="azul"] {
-  --c-primary:     #2f6df6;
-  --c-accent:      #2f6df6;
-  --c-accent-soft: #2f6df61f;   /* 12% sobre el accent            */
+  --c-primary:     #2b68f0;
+  --c-accent:      #2b68f0;
+  --c-accent-soft: #2b68f01f;   /* 12% sobre el accent            */
   --c-accent-fg:   #ffffff;
 }
 
@@ -442,16 +447,16 @@
 }
 
 [data-accent="naranja"] {
-  --c-primary:     #e0532f;
-  --c-accent:      #e0532f;
-  --c-accent-soft: #e0532f1f;
+  --c-primary:     #c8461f;
+  --c-accent:      #c8461f;
+  --c-accent-soft: #c8461f1f;
   --c-accent-fg:   #ffffff;
 }
 
 [data-accent="verde"] {
-  --c-primary:     #0e9f6e;
-  --c-accent:      #0e9f6e;
-  --c-accent-soft: #0e9f6e1f;
+  --c-primary:     #047857;
+  --c-accent:      #047857;
+  --c-accent-soft: #0478571f;
   --c-accent-fg:   #ffffff;
 }
 
@@ -504,7 +509,7 @@
   --c-border:  #22222f;
   --c-text:    #e8e8f0;
   --c-muted:   #6666aa;
-  --c-primary: #7b68ee;
+  --c-primary: #9c8ef2;
   --c-accent:  #9f7aea;
   --c-success: #48bb78;
   --c-warning: #ecc94b;
@@ -896,7 +901,7 @@
   50%, 100% { opacity: 0; }
 }
 [data-theme="papel-digital"] .layout-root,
-[data-theme="papel-digital"] .layout-root main,
+[data-theme="papel-digital"] .layout-root :is(main, .page-main),
 [data-theme="papel-digital"] .page-root {
   background: transparent !important;
 }
@@ -908,7 +913,7 @@
   --c-border:  #1e2140;
   --c-text:    #e8eaf6;
   --c-muted:   #8b8fa8;
-  --c-primary: #6c63ff;
+  --c-primary: #9892ff;
   --c-accent:  #4a6cf7;
   --c-success: #00d4a0;
   --c-warning: #ffb547;
@@ -1040,7 +1045,7 @@
 }
 
 [data-theme="vb2"] .layout-root,
-[data-theme="vb2"] .layout-root main,
+[data-theme="vb2"] .layout-root :is(main, .page-main),
 [data-theme="vb2"] .page-root {
   background: transparent !important;
 }
@@ -1059,7 +1064,7 @@
 [data-theme="galaxy"] {
   --c-bg: #0a0a1a; --c-surface: #0f0f2a; --c-border: #1e1e4a;
   --c-text: #e0e0ff; --c-muted: #9090cc;
-  --c-primary: #8b5cf6; --c-accent: #06b6d4;
+  --c-primary: #a885f8; --c-accent: #06b6d4;
   --c-success: #34d399; --c-warning: #fbbf24; --c-danger: #f87171;
   --c-nav-bg: #050510; --c-nav-text: #e0e0ff;
 }
@@ -1503,14 +1508,14 @@
   background: transparent !important;
 }
 
-[data-theme="galaxy"] .layout-root main,
-[data-theme="sunset"] .layout-root main,
-[data-theme="ocean"] .layout-root main,
-[data-theme="candy"] .layout-root main,
-[data-theme="neon"] .layout-root main,
-[data-theme="aurora-boreal"] .layout-root main,
-[data-theme="cosmos"] .layout-root main,
-[data-theme="magma"] .layout-root main {
+[data-theme="galaxy"] .layout-root :is(main, .page-main),
+[data-theme="sunset"] .layout-root :is(main, .page-main),
+[data-theme="ocean"] .layout-root :is(main, .page-main),
+[data-theme="candy"] .layout-root :is(main, .page-main),
+[data-theme="neon"] .layout-root :is(main, .page-main),
+[data-theme="aurora-boreal"] .layout-root :is(main, .page-main),
+[data-theme="cosmos"] .layout-root :is(main, .page-main),
+[data-theme="magma"] .layout-root :is(main, .page-main) {
   background: transparent !important;
 }
 
@@ -1744,7 +1749,7 @@
 }
 
 [data-theme="dorado"] .layout-root,
-[data-theme="dorado"] .layout-root main,
+[data-theme="dorado"] .layout-root :is(main, .page-main),
 [data-theme="dorado"] .page-root {
   background: transparent !important;
 }
@@ -1845,7 +1850,7 @@
 }
 
 [data-theme="supernova"] .layout-root,
-[data-theme="supernova"] .layout-root main,
+[data-theme="supernova"] .layout-root :is(main, .page-main),
 [data-theme="supernova"] .page-root {
   background: transparent !important;
 }
@@ -1973,7 +1978,7 @@
 }
 
 [data-theme="retro"] .layout-root,
-[data-theme="retro"] .layout-root main,
+[data-theme="retro"] .layout-root :is(main, .page-main),
 [data-theme="retro"] .page-root {
   background: transparent !important;
 }
@@ -2079,7 +2084,7 @@
 }
 
 [data-theme="argentina"] .layout-root,
-[data-theme="argentina"] .layout-root main,
+[data-theme="argentina"] .layout-root :is(main, .page-main),
 [data-theme="argentina"] .page-root {
   background: transparent !important;
 }
@@ -3095,3 +3100,28 @@ button.icon-btn,
 .vb-md th { background: color-mix(in srgb, var(--c-border) 45%, transparent); font-weight: 600; }
 .vb-md hr { border: 0; border-top: 1px solid var(--c-border); margin: 1.2em 0; }
 .vb-md .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+
+/* Temas oscuros: el acento es claro o pastel, así que el texto encima va oscuro (WCAG AA ≥ 4,5:1). */
+[data-theme="nocturno"],
+[data-theme="nocturno-vb"],
+[data-theme="tiza-dark"],
+[data-theme="obsidian"],
+[data-theme="carbon"],
+[data-theme="lava"],
+[data-theme="dusk"],
+[data-theme="pizarra"],
+[data-theme="papel-digital"],
+[data-theme="vb2"],
+[data-theme="galaxy"],
+[data-theme="sunset"],
+[data-theme="ocean"],
+[data-theme="neon"],
+[data-theme="aurora-boreal"],
+[data-theme="cosmos"],
+[data-theme="magma"],
+[data-theme="admin"],
+[data-theme="dorado"],
+[data-theme="supernova"],
+[data-theme="retro"] {
+  --c-on-primary: var(--c-surface);
+}

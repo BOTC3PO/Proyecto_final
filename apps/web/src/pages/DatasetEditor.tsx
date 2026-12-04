@@ -341,15 +341,15 @@ export default function DatasetEditor() {
 
   if (status === "loading") {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="page-main min-h-screen flex items-center justify-center bg-slate-50">
         <p className="text-sm text-slate-500 animate-pulse">{t("datasetEditor.cargandoDataset")}</p>
-      </main>
+      </div>
     );
   }
 
   if (status === "error") {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="page-main min-h-screen flex items-center justify-center bg-slate-50">
         <div className="bg-white p-6 rounded-xl shadow space-y-3 max-w-md">
           <p className="text-slate-700 text-sm">{errorMessage}</p>
           <button
@@ -358,15 +358,15 @@ export default function DatasetEditor() {
             className="text-blue-600 text-sm hover:underline"
           >{t("datasetEditor.volverADatasets")}</button>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (!dataset) return null;
 
   return (
-    <main
-      className="min-h-screen bg-[var(--c-bg,#f8fafc)] p-6"
+    <div
+      className="page-main min-h-screen bg-[var(--c-bg,#f8fafc)] p-6"
       data-testid="dataset-editor"
     >
       <div className="mx-auto max-w-6xl space-y-5">
@@ -559,6 +559,6 @@ export default function DatasetEditor() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

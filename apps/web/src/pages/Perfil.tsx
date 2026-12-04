@@ -230,7 +230,7 @@ export default function Perfil() {
           <>
             {/* Card de usuario — siempre visible */}
             <div className="bg-[var(--c-surface)] border border-[var(--c-border)] rounded-xl p-5 flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-[var(--c-primary)] flex items-center justify-center text-white text-xl font-semibold flex-shrink-0 select-none">
+              <div className="w-14 h-14 rounded-full bg-[var(--c-primary)] flex items-center justify-center text-[var(--c-on-primary)] text-xl font-semibold flex-shrink-0 select-none">
                 {perfil.fullName.split(" ").filter(Boolean).map((p) => p[0]).join("").slice(0, 2).toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
@@ -617,7 +617,7 @@ function DosPasosCard({ recomendado }: { recomendado: boolean }) {
       )}
       {!activo && !config && (
         <button type="button" onClick={() => void configurar()}
-          className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white">{t("perfil.dosPasosConfigurar")}</button>
+          className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)]">{t("perfil.dosPasosConfigurar")}</button>
       )}
       {!activo && config && (
         <div className="space-y-2">
@@ -626,7 +626,7 @@ function DosPasosCard({ recomendado }: { recomendado: boolean }) {
           <p className="text-xs text-[var(--c-muted)]">{t("perfil.dosPasosClaveManual")} <span className="font-mono text-[var(--c-text)]">{config.secreto}</span></p>
           <input value={codigo} onChange={(e) => setCodigo(e.target.value)} inputMode="numeric" placeholder="123456" className={campo} />
           <button type="button" onClick={() => void activar()} disabled={!codigo.trim()}
-            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">{t("perfil.dosPasosActivar")}</button>
+            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] disabled:opacity-50">{t("perfil.dosPasosActivar")}</button>
         </div>
       )}
       {activo && (
@@ -704,7 +704,7 @@ function PrivacidadCard() {
             className="w-full rounded-lg border border-[var(--c-border)] bg-[var(--c-bg)] px-3 py-1.5 text-sm text-[var(--c-text)]" />
           <button type="button" disabled={trabajando || !password || confirmacion.trim().toUpperCase() !== "BAJA"}
             onClick={() => void darDeBaja()}
-            className="rounded-lg bg-[var(--c-danger)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">
+            className="rounded-lg bg-[var(--c-danger)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] disabled:opacity-50">
             {t("perfil.privacidadConfirmarBaja")}
           </button>
         </div>
@@ -772,7 +772,7 @@ function MiCuentaAlumnoCard({ tieneEspejo }: { tieneEspejo: boolean }) {
             onClick={handleEntrar}
             disabled={entrando}
             data-testid="padre-entrar-como-alumno"
-            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
           >
             {entrando ? t("perfil.entrando") : t("dropdown.entrarComoAlumno")}
           </button>
@@ -781,7 +781,7 @@ function MiCuentaAlumnoCard({ tieneEspejo }: { tieneEspejo: boolean }) {
             onClick={handleCrear}
             disabled={creando}
             data-testid="padre-crear-cuenta-alumno"
-            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
           >
             {creando ? t("comun.creando") : t("perfil.crearMiCuentaDeAlumno")}
           </button>
@@ -851,7 +851,7 @@ function MiCuentaAlumnoStaffCard({ tieneEspejo }: { tieneEspejo: boolean }) {
             onClick={handleEntrar}
             disabled={busy === "entrar"}
             data-testid="staff-entrar-como-alumno"
-            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
           >
             {busy === "entrar" ? t("perfil.entrando") : t("dropdown.entrarComoAlumno")}
           </button>
@@ -862,7 +862,7 @@ function MiCuentaAlumnoStaffCard({ tieneEspejo }: { tieneEspejo: boolean }) {
             onClick={handleCrear}
             disabled={busy === "crear"}
             data-testid="staff-crear-cuenta-alumno"
-            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
           >
             {busy === "crear" ? t("comun.creando") : t("perfil.crearMiCuentaDeAlumno")}
           </button>
@@ -924,7 +924,7 @@ function RoleSolicitudBanner({ currentRole }: { currentRole: string }) {
         {!open && (
           <button
             onClick={() => setOpen(true)}
-            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 transition-opacity shrink-0"
+            className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity shrink-0"
             data-testid="perfil-solicitar-rol"
           >{t("perfil.solicitar")}</button>
         )}
@@ -960,7 +960,7 @@ function RoleSolicitudBanner({ currentRole }: { currentRole: string }) {
             <button
               onClick={handleSubmit}
               disabled={sending}
-              className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+              className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
               {sending ? t("quizAttempt.enviando") : t("perfil.enviarSolicitud")}
             </button>

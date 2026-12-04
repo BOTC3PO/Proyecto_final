@@ -535,10 +535,10 @@ export default function Aula() {
   return (
     <>
       {aviso}
-    <main className="flex-1 bg-[var(--c-bg)]">
+    <div className="page-main flex-1 bg-[var(--c-bg)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Banner */}
-        <header className="bg-[var(--c-primary)] text-white rounded-xl h-28 relative">
+        <header className="bg-[var(--c-primary)] text-[var(--c-on-primary)] rounded-xl h-28 relative">
           {/* El nombre del aula estaba solo para lectores de pantalla: la cabecera quedaba sin título. */}
           <h1 className="absolute left-5 right-5 top-11 truncate text-xl font-bold">{classroom?.name ?? "Aula"}</h1>
           <span className="absolute left-5 top-3 rounded-full bg-white/20 px-3 py-1 text-xs uppercase tracking-wide">
@@ -603,7 +603,7 @@ export default function Aula() {
                   onClick={handleToggleModoAula}
                   disabled={modoAulaLoading}
                   data-testid="modo-aula-inline-toggle"
-                  className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+                  className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
                 >
                   {modoAulaLoading ? "..." : modoAulaActivo ? "Desactivar" : "Activar"}
                 </button>
@@ -663,7 +663,7 @@ export default function Aula() {
                     disabled={isClassroomReadOnly}
                   />
                   <button
-                    className="ml-3 bg-[var(--c-primary)] text-white px-4 py-2 rounded-lg text-sm disabled:opacity-60"
+                    className="ml-3 bg-[var(--c-primary)] text-[var(--c-on-primary)] px-4 py-2 rounded-lg text-sm disabled:opacity-60"
                     onClick={handleSubmitPublication}
                     disabled={publicationStatus === "submitting" || isClassroomReadOnly}
                   >
@@ -784,7 +784,7 @@ export default function Aula() {
                       <div className="flex gap-2">
                         <button
                           type="button"
-                          className="bg-[var(--c-primary)] text-white px-3 py-1.5 rounded-lg text-xs disabled:opacity-60"
+                          className="bg-[var(--c-primary)] text-[var(--c-on-primary)] px-3 py-1.5 rounded-lg text-xs disabled:opacity-60"
                           onClick={handleSaveEditPublication}
                           disabled={!editingPublicationBody.trim()}
                         >{t("comun.guardar")}</button>
@@ -864,7 +864,7 @@ export default function Aula() {
                           />
                           <button
                             type="button"
-                            className="rounded-lg bg-[var(--c-primary)] text-white px-3 py-1.5 text-xs disabled:opacity-60"
+                            className="rounded-lg bg-[var(--c-primary)] text-[var(--c-on-primary)] px-3 py-1.5 text-xs disabled:opacity-60"
                             onClick={() => void handleSubmitComment(publication.id)}
                             disabled={commentSubmitting[publication.id] || !(newComment[publication.id] ?? "").trim()}
                           >
@@ -1134,7 +1134,7 @@ export default function Aula() {
                             type="button"
                             disabled={status === "loading" || bajoElMinimo}
                             onClick={() => handlePujar(examen)}
-                            className="w-full rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+                            className="w-full rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
                           >
                             {status === "loading" ? "Pujando..." : "Pujar"}
                           </button>
@@ -1176,7 +1176,7 @@ export default function Aula() {
           onClose={() => setAsignarModulosOpen(false)}
         />
       )}
-    </main>
+    </div>
     </>
   );
 }

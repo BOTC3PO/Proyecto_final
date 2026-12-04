@@ -179,7 +179,8 @@ export default function VariableCard({
       }
       data-testid={`vblang-var-card-${index}`}
       data-active={isActive || undefined}
-      onClick={() => onSelect(index)}
+      onFocus={() => onSelect(index)}
+      onClickCapture={() => onSelect(index)}
     >
       <span className="vb-var-card__grip" aria-hidden="true">
         ⠿
@@ -335,7 +336,7 @@ export default function VariableCard({
 
       {/* Botón contextual "+Añadir" al costado de la card activa */}
       {isActive && (
-        <div className="vb-var-card__addafter" onClick={(e) => e.stopPropagation()}>
+        <div role="presentation" className="vb-var-card__addafter" onClick={(e) => e.stopPropagation()}>
           <span className="text-[10px] text-[var(--c-muted,#64748b)]">{t("variableCard.anadir")}</span>
           {(Object.keys(KIND_LABELS) as VariableKind[]).map((k) => (
             <button

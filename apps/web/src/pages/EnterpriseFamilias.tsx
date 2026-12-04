@@ -109,7 +109,7 @@ export default function EnterpriseFamilias() {
               <span className="text-sm text-[var(--c-text)]">{a.name}</span>
               <span className="flex gap-2">
                 <button onClick={() => void abrirCodigos(a)} className="rounded-lg border border-[var(--c-border)] px-3 py-1.5 text-xs font-semibold text-[var(--c-text)] hover:bg-[var(--c-bg)]">Ver códigos</button>
-                <button onClick={() => void generar(a)} className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90">Generar código</button>
+                <button onClick={() => void generar(a)} className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90">Generar código</button>
               </span>
             </li>
           ))}

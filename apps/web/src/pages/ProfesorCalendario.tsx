@@ -1,3 +1,4 @@
+import { cerrarSiEsElFondo } from "../lib/teclado";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/use-auth";
 import { useHasAnyRole, useIsStaff } from "../auth/use-roles";
@@ -666,7 +667,7 @@ export default function ProfesorCalendario() {
                       !form.fechaInicio ||
                       (tab === "aula" && !form.aulaId)
                     }
-                    className="w-full rounded-xl bg-[var(--c-primary)] py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                    className="w-full rounded-xl bg-[var(--c-primary)] py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
                     {guardando ? t("comun.guardando2") : t("profesorCalendario.guardarEvento")}
                   </button>
 
@@ -688,15 +689,16 @@ export default function ProfesorCalendario() {
             `editando` no es null. */}
         {editando && (
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="calendario-editar-titulo"
+            role="presentation"
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
-            onClick={handleCerrarEditar}
+            onClick={cerrarSiEsElFondo(handleCerrarEditar)}
+            onKeyDown={(e) => { if (e.key === "Escape") handleCerrarEditar(); }}
           >
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="calendario-editar-titulo"
               className="w-full max-w-md rounded-xl bg-[var(--c-surface)] border border-[var(--c-border)] p-5 shadow-xl"
-              onClick={(e) => e.stopPropagation()}
             >
               <h3
                 id="calendario-editar-titulo"
@@ -786,7 +788,7 @@ export default function ProfesorCalendario() {
                     className="rounded-lg border border-[var(--c-border)] px-3 py-1.5 text-xs font-medium text-[var(--c-text)] hover:bg-[var(--c-bg)] disabled:opacity-50 transition-colors">{t("comun.cancelar")}</button>
                   <button type="submit"
                     disabled={editGuardando || !editForm.titulo.trim() || !editForm.fechaInicio}
-                    className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity">
+                    className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity">
                     {editGuardando ? t("comun.guardando2") : t("comun.guardarCambios")}
                   </button>
                 </div>

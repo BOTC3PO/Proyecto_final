@@ -94,7 +94,7 @@ export default function AdminMaterias() {
           </div>
           <button
             onClick={() => { setShowCreate(!showCreate); setCreateForm(emptyForm()); setCreateError(null); }}
-            className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+            className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
           >
             {showCreate ? t("comun.cancelar") : t("adminMaterias.nuevaMateria2")}
           </button>
@@ -145,7 +145,7 @@ export default function AdminMaterias() {
               <button
                 type="submit"
                 disabled={creating}
-                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-colors"
+                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-colors"
               >
                 {creating ? t("comun.creando") : t("adminMaterias.crearMateria")}
               </button>
@@ -202,7 +202,7 @@ export default function AdminMaterias() {
                       <button
                         type="submit"
                         disabled={saving}
-                        className="rounded-lg bg-[var(--c-primary)] px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-colors"
+                        className="rounded-lg bg-[var(--c-primary)] px-4 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-colors"
                       >
                         {saving ? t("comun.guardando") : t("comun.guardar")}
                       </button>

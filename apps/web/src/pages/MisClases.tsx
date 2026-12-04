@@ -118,7 +118,7 @@ export default function MisClases() {
           <button
             onClick={() => void handleJoin()}
             disabled={joining || !codigo.trim()}
-            className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+            className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
           >
             {joining ? t("misClases.uniendose") : t("misClases.unirse")}
           </button>

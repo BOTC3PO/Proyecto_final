@@ -43,13 +43,13 @@ const THEME_META: Record<string, {
   legendary?: boolean; animated?: boolean;
   preview?: string;
 }> = {
-  'vb2':          { bg: '#0d0e1a', surface: '#13152a', primary: '#6c63ff', animated: true,
+  'vb2':          { bg: '#0d0e1a', surface: '#13152a', primary: '#9892ff', animated: true,
     preview: 'linear-gradient(135deg,#0d0e1a,#1e1f3a,#0d0e2a)' },
   'clasico':       { bg: '#f1f5f9', surface: '#ffffff', primary: '#2563eb' },
   'pizarra':       { bg: '#17281f', surface: '#1f3a2e', primary: '#f2d675' },
   'clasico-vb':    { bg: '#f8fafc', surface: '#ffffff', primary: '#2563eb' },
   'nocturno':      { bg: '#0f172a', surface: '#1e293b', primary: '#60a5fa' },
-  'nocturno-vb':   { bg: '#0d0d18', surface: '#16162a', primary: '#7c6fcd' },
+  'nocturno-vb':   { bg: '#0d0d18', surface: '#16162a', primary: '#a39adc' },
   'minimal':       { bg: '#f2f0eb', surface: '#faf9f6', primary: '#1a1a18' },
   'minimal-v2':    { bg: '#f6f5f1', surface: '#ffffff', primary: '#1a1a1a' },
   // "Papel a través de la historia"
@@ -63,14 +63,14 @@ const THEME_META: Record<string, {
   'aurora':        { bg: '#fdf4ff', surface: '#ffffff', primary: '#7c3aed' },
   'bosque':        { bg: '#f0fdf4', surface: '#ffffff', primary: '#15803d' },
   'vibrante':      { bg: '#fff7ed', surface: '#ffffff', primary: '#ea580c' },
-  'obsidian':      { bg: '#0b0b0f', surface: '#13131a', primary: '#7b68ee' },
+  'obsidian':      { bg: '#0b0b0f', surface: '#13131a', primary: '#9c8ef2' },
   'sakura':        { bg: '#fff5f7', surface: '#ffffff', primary: '#e91e8c' },
   'carbon':        { bg: '#1a1a1a', surface: '#242424', primary: '#ff6b35' },
   'arctic':        { bg: '#f0f7ff', surface: '#ffffff', primary: '#0066cc' },
   'lava':          { bg: '#0f0500', surface: '#1f0a00', primary: '#ff4500' },
   'emerald':       { bg: '#f0fdf4', surface: '#ffffff', primary: '#059669' },
   'dusk':          { bg: '#1a1025', surface: '#231530', primary: '#c084fc' },
-  'galaxy':        { bg: '#0a0a1a', surface: '#0f0f2a', primary: '#8b5cf6', animated: true,
+  'galaxy':        { bg: '#0a0a1a', surface: '#0f0f2a', primary: '#a885f8', animated: true,
     preview: 'linear-gradient(135deg,#0a0a1a,#0f0a2a,#0a1a2a)' },
   'sunset':        { bg: '#1a0a00', surface: '#2a1200', primary: '#ff6b35', animated: true,
     preview: 'linear-gradient(135deg,#1a0500,#3d1500,#1a0020)' },

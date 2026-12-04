@@ -196,7 +196,7 @@ export default function CuestionariosIndex() {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--c-bg,#f8fafc)] p-6" data-testid="cuestionarios-index">
+    <div className="page-main min-h-screen bg-[var(--c-bg,#f8fafc)] p-6" data-testid="cuestionarios-index">
       <div className="mx-auto max-w-6xl space-y-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -273,6 +273,6 @@ export default function CuestionariosIndex() {
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

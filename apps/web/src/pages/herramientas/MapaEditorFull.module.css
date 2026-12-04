@@ -328,7 +328,8 @@
 }
 .btnPrimary {
   background: var(--c-primary);
-  color: var(--c-nav-text);
+  /* Texto del botón de acento (en «Tiza» --c-nav-text es oscuro y sobre azul daba 3,5:1). */
+  color: var(--c-accent-fg, #ffffff);
   border-color: var(--c-primary);
 }
 .btnGhost {

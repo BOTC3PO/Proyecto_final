@@ -2104,7 +2104,7 @@ export default function TheorySlideEditor({
                 </button>
 
                 {/* Action buttons — siempre en el DOM (accesibles por teclado), visibles al hover/focus */}
-                <div className="absolute right-1 top-2 flex flex-col gap-0.5 bg-[var(--c-surface)]/80 rounded p-0.5 backdrop-blur-sm opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                <div className="absolute right-1 top-2 flex flex-col gap-0.5 bg-[var(--c-surface)]/80 rounded p-0.5 backdrop-blur-sm opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-within:opacity-100 transition-opacity">
                   <Button
                     variant="icon"
                     size="sm"

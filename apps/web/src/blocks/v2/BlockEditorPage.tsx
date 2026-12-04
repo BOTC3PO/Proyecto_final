@@ -462,7 +462,7 @@ function AddBlockBetween({ onAdd }: { onAdd: (type: Block["type"]) => void }) {
           aria-label="Agregar bloque aquí"
           aria-haspopup="menu"
           aria-expanded={showMenu}
-          className="w-6 h-6 rounded-full bg-[var(--c-surface)] border-2 border-[var(--c-primary)] text-[var(--c-primary)] text-sm font-bold leading-none opacity-0 group-hover/add:opacity-100 hover:bg-[var(--c-primary)] hover:text-white transition-all motion-reduce:transition-none flex items-center justify-center focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-focus-ring)]"
+          className="w-6 h-6 rounded-full bg-[var(--c-surface)] border-2 border-[var(--c-primary)] text-[var(--c-primary)] text-sm font-bold leading-none opacity-0 group-hover/add:opacity-100 hover:bg-[var(--c-primary)] hover:text-[var(--c-on-primary)] transition-all motion-reduce:transition-none flex items-center justify-center focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-focus-ring)]"
           onClick={(e) => {
             e.stopPropagation();
             setShowMenu((v) => !v);
@@ -1365,10 +1365,9 @@ export default function BlockEditorPage({
         </aside>
 
         {/* ─── CANVAS ────────────────────────────────────────────────────── */}
-        <main
-          className="flex-1 bg-[var(--c-bg)] overflow-y-auto"
-          onClick={() => dispatch({ type: "SELECT_BLOCK", blockId: null })}
-        >
+        <main className="flex-1 bg-[var(--c-bg)] overflow-y-auto">
+          {/* Clic en el espacio vacío: deseleccionar (con teclado, Escape). */}
+          <div role="presentation" className="min-h-full" onClick={() => dispatch({ type: "SELECT_BLOCK", blockId: null })}>
           <div className={cx("px-8 py-6 mx-auto transition-[max-width]", desktopView ? "max-w-3xl" : "max-w-sm")}>
             {doc.blocks.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-64 gap-4 text-center">
@@ -1453,8 +1452,23 @@ export default function BlockEditorPage({
                           </div>
                         )}
 
+                        {/* Con teclado: el bloque se selecciona con este botón (visible al recibir foco); el clic en la
+                            tarjeta sigue siendo el atajo con mouse. */}
+                        {!isSelected && (
+                          <button
+                            type="button"
+                            className="sr-only focus:not-sr-only focus:mb-1 focus:inline-block focus:rounded focus:px-2 focus:py-1 focus:text-xs focus:bg-[var(--c-surface)] focus:border focus:border-[var(--c-primary)]"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              dispatch({ type: "SELECT_BLOCK", blockId: block.id });
+                            }}
+                          >
+                            Seleccionar bloque {idx + 1}
+                          </button>
+                        )}
                         {/* Block card */}
                         <div
+                          role="presentation"
                           className={cx(
                             "rounded-lg border bg-[var(--c-surface)] transition-all overflow-hidden",
                             isSelected
@@ -1484,6 +1498,7 @@ export default function BlockEditorPage({
                 })}
               </div>
             )}
+          </div>
           </div>
         </main>
 
@@ -1636,8 +1651,9 @@ export default function BlockEditorPage({
               <>
                 <InspectorCard title="Documento">
                   <div>
-                    <label className="text-xs font-medium text-[var(--c-muted)] block mb-1">Título</label>
+                    <label htmlFor="block-doc-titulo" className="text-xs font-medium text-[var(--c-muted)] block mb-1">Título</label>
                     <input
+                      id="block-doc-titulo"
                       aria-label="Título del documento"
                       className={inputCls}
                       value={title}

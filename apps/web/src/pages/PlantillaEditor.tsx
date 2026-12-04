@@ -433,16 +433,16 @@ export default function PlantillaEditor() {
 
   if (loadStatus === "loading") {
     return (
-      <main className="min-h-screen flex items-center justify-center">
+      <div className="page-main min-h-screen flex items-center justify-center">
         <p className="text-sm text-[var(--c-muted,#64748b)] animate-pulse">{t("plantillaEditor.cargandoPlantilla")}</p>
-      </main>
+      </div>
     );
   }
   if (loadStatus === "error") {
     return (
-      <main className="min-h-screen flex items-center justify-center">
+      <div className="page-main min-h-screen flex items-center justify-center">
         <p role="alert" className="text-sm text-[var(--c-danger)]">{t("plantillaEditor.noSePudoCargarLa")}</p>
-      </main>
+      </div>
     );
   }
 
@@ -527,7 +527,7 @@ export default function PlantillaEditor() {
               data-testid="vblang-modo-codigo"
               className={`px-3 py-1 ${
                 modo === "codigo"
-                  ? "bg-[var(--c-primary)] text-white"
+                  ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                   : "text-[var(--c-text)]"
               }`}
             >{t("plantillaEditor.codigo")}</button>
@@ -542,7 +542,7 @@ export default function PlantillaEditor() {
               data-testid="vblang-modo-visual"
               className={`px-3 py-1 ${
                 modo === "visual"
-                  ? "bg-[var(--c-primary)] text-white"
+                  ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                   : "text-[var(--c-text)]"
               }`}
             >{t("plantillaEditor.formulario")}</button>

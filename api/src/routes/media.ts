@@ -30,7 +30,7 @@ import { createRateLimiter } from "../lib/rate-limit";
 export const mediaRouter = Router();
 
 /** Tipos de archivo soportados para los adjuntos. */
-export type MediaKind = "image" | "audio" | "video" | "pdf";
+export type MediaKind = "image" | "audio" | "video" | "pdf" | "subtitulos";
 
 /** Extensión → Content-Type para servir los archivos. */
 const MIME: Record<string, string> = {
@@ -50,6 +50,7 @@ const MIME: Record<string, string> = {
   ".ogv": "video/ogg",
   ".mov": "video/quicktime",
   ".pdf": "application/pdf",
+  ".vtt": "text/vtt; charset=utf-8",
 };
 
 
@@ -68,6 +69,7 @@ const ACCEPTED_MIME: Record<MediaKind, RegExp> = {
   audio: /^audio\/(mpeg|mp3|ogg|wav|x-wav|webm|aac|x-m4a|mp4)$/i,
   video: /^video\/(mp4|webm|ogg|quicktime)$/i,
   pdf: /^application\/pdf$/i,
+  subtitulos: /^text\/(vtt|plain)$/i,
 };
 
 /** Tamaño máximo por kind (Tier 1: alcanza para 5-30 min de audio y unos minutos de video). */
@@ -76,6 +78,7 @@ const MAX_BYTES_BY_KIND: Record<MediaKind, number> = {
   audio: 20 * 1024 * 1024, // 20 MB
   video: 100 * 1024 * 1024, // 100 MB
   pdf: 25 * 1024 * 1024, // 25 MB
+  subtitulos: 512 * 1024, // 512 KB: un largometraje entero en WebVTT ronda los 100 KB
 };
 
 /** Magic bytes (firmas) que aceptamos por kind. */
@@ -107,6 +110,16 @@ const SIGNATURES: Array<{
   {
     kind: "pdf",
     match: (buf) => buf.length >= 4 && buf.subarray(0, 4).equals(Buffer.from("%PDF")),
+  },
+  {
+    // Subtítulos WebVTT para los videos: texto UTF-8 que empieza con «WEBVTT» (con o sin BOM), sin bytes nulos.
+    kind: "subtitulos",
+    match: (buf) => {
+      const cuerpo = buf.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])) ? buf.subarray(3) : buf;
+      if (!/^WEBVTT(?:[ \t\r\n]|$)/.test(cuerpo.subarray(0, 7).toString("latin1"))) return false;
+      if (cuerpo.includes(0)) return false;
+      return Buffer.from(cuerpo.toString("utf8"), "utf8").equals(cuerpo);
+    },
   },
   {
     // MP3 / MPEG audio (frame sync 0xFF 0xFB / 0xFF 0xF3 / 0xFF 0xF2).
@@ -175,6 +188,8 @@ export function detectarExtension(kind: MediaKind, buf: Buffer): string {
       return "png";
     case "pdf":
       return "pdf";
+    case "subtitulos":
+      return "vtt";
     case "audio":
       if (ascii(0, 4) === "RIFF") return "wav";
       if (ascii(0, 4) === "OggS") return "ogg";
@@ -214,7 +229,7 @@ export function inspectMediaUpload(
     return {
       ok: false,
       status: 400,
-      error: "falta la cabecera X-Media-Kind (image | audio | video | pdf)",
+      error: "falta la cabecera X-Media-Kind (image | audio | video | pdf | subtitulos)",
     };
   }
   const maxBytes = MAX_BYTES_BY_KIND[kind];
@@ -254,7 +269,7 @@ export function inspectMediaUpload(
 function parseKind(raw: string | undefined): MediaKind | null {
   if (!raw) return null;
   const k = raw.toLowerCase();
-  if (k === "image" || k === "audio" || k === "video" || k === "pdf") return k;
+  if (k === "image" || k === "audio" || k === "video" || k === "pdf" || k === "subtitulos") return k;
   return null;
 }
 
@@ -325,12 +340,13 @@ const parsersPorTipo: Record<MediaKind, express.RequestHandler> = {
   audio: express.raw({ type: () => true, limit: MAX_BYTES_BY_KIND.audio }),
   video: express.raw({ type: () => true, limit: MAX_BYTES_BY_KIND.video }),
   pdf: express.raw({ type: () => true, limit: MAX_BYTES_BY_KIND.pdf }),
+  subtitulos: express.raw({ type: () => true, limit: MAX_BYTES_BY_KIND.subtitulos }),
 };
 
 const leerCuerpoSegunTipo: express.RequestHandler = (req, res, next) => {
   const kind = parseKind((req.headers["x-media-kind"] as string | undefined) ?? undefined);
   if (!kind) {
-    return res.status(400).json({ error: "falta la cabecera X-Media-Kind (image | audio | video | pdf)" });
+    return res.status(400).json({ error: "falta la cabecera X-Media-Kind (image | audio | video | pdf | subtitulos)" });
   }
   const largo = Number(req.headers["content-length"]);
   if (Number.isFinite(largo) && largo > MAX_BYTES_BY_KIND[kind]) {

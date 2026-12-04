@@ -1,3 +1,4 @@
+import { cerrarSiEsElFondo } from "../lib/teclado";
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/use-auth';
@@ -150,7 +151,7 @@ export default function ProfesorMateriales() {
           // Tiza standalone, con `returnTo` para volver a materiales
           // después de armar el cuestionario.
           to="/plantillas/nueva?returnTo=/profesor/materiales"
-          className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+          className="rounded-xl bg-[var(--c-primary)] px-4 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-opacity"
         >
           {t('profesorMateriales.crearCuestionario')}
         </Link>
@@ -266,15 +267,16 @@ export default function ProfesorMateriales() {
     </div>
     {shareDialogItem && (
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="compartir-modal-title"
+        role="presentation"
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
-        onClick={closeShareDialog}
+        onClick={cerrarSiEsElFondo(closeShareDialog)}
+        onKeyDown={(e) => { if (e.key === "Escape") closeShareDialog(); }}
       >
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="compartir-modal-title"
           className="w-full max-w-md rounded-xl bg-[var(--c-surface)] border border-[var(--c-border)] p-5 shadow-xl"
-          onClick={(e) => e.stopPropagation()}
         >
           <h3
             id="compartir-modal-title"
@@ -332,7 +334,7 @@ export default function ProfesorMateriales() {
               onClick={handleConfirmShare}
               disabled={shareBusy}
               data-testid="compartir-confirmar"
-              className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+              className="rounded-lg bg-[var(--c-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
               {shareBusy ? t('profesorMateriales.compartiendo') : t('profesorMateriales.confirmar')}
             </button>

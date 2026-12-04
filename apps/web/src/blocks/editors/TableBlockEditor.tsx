@@ -135,7 +135,7 @@ export function InlineTableEditor({
   }
 
   return (
-    <div onClick={(e) => e.stopPropagation()}>
+    <div role="presentation" onClick={(e) => e.stopPropagation()}>
       {block.title && (
         <p style={{
           margin: 0,
@@ -297,6 +297,7 @@ export function InlineTableEditor({
           gap: "var(--space-2)",
           padding: "var(--space-2) var(--space-4) var(--space-3)",
         }}
+        role="presentation"
         onClick={(e) => e.stopPropagation()}
       >
         <button

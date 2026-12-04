@@ -45,7 +45,7 @@ export default function HijosAgregar() {
   };
 
   return (
-    <main className="flex-1 bg-[var(--c-bg)]">
+    <div className="page-main flex-1 bg-[var(--c-bg)]">
       <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] overflow-hidden">
           <div className="px-6 py-4 border-b border-[var(--c-border)]">
@@ -70,7 +70,7 @@ export default function HijosAgregar() {
             <div className="flex justify-end">
               <button
                 type="submit" disabled={saving}
-                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
+                className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-[var(--c-on-primary)] text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
               >
                 {saving ? "Verificando…" : "Vincular a mi hijo"}
               </button>
@@ -78,6 +78,6 @@ export default function HijosAgregar() {
           </form>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

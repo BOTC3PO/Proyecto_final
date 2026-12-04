@@ -193,7 +193,7 @@ export default function AdminUsuarios() {
           <button
             type="button"
             onClick={() => setQ(searchInput)}
-            className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90 transition-colors"
+            className="rounded-xl bg-[var(--c-primary)] px-5 py-2 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 transition-colors"
           >{t("adminUsuarios.buscar")}</button>
           {q && (
             <button
@@ -300,7 +300,7 @@ export default function AdminUsuarios() {
                 <button
                   onClick={handlePromote}
                   disabled={submitting}
-                  className="flex-1 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-colors"
+                  className="flex-1 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-colors"
                 >
                   {submitting ? t("adminUsuarios.procesando") : t("adminUsuarios.confirmarPromocion")}
                 </button>
@@ -336,7 +336,7 @@ export default function AdminUsuarios() {
                 <button
                   onClick={handleReasignarEscuela}
                   disabled={submitting}
-                  className="flex-1 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 transition-colors"
+                  className="flex-1 rounded-xl bg-[var(--c-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--c-on-primary)] hover:opacity-90 disabled:opacity-50 transition-colors"
                 >
                   {submitting ? t("comun.guardando") : t("comun.guardar")}
                 </button>

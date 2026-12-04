@@ -330,6 +330,7 @@ export function ShapeBlockEditor({ block, onChange }: Props) {
           onMouseUp={handleCanvasMouseUp}
           onMouseLeave={handleCanvasMouseUp}
           onClick={handleCanvasClick}
+          onKeyDown={(e) => { if (e.key === "Escape") { setSelectedItemId(null); setSelectedConnectorId(null); } }}
         >
           {/* SVG layer for connectors */}
           <svg
@@ -434,8 +435,18 @@ export function ShapeBlockEditor({ block, onChange }: Props) {
                   cursor: connectMode ? "crosshair" : "move",
                   userSelect: "none",
                 }}
+                role="button"
+                tabIndex={0}
+                aria-label={item.label ? `Forma: ${item.label}` : `Forma ${shape.id}`}
+                aria-pressed={isSelected}
                 onMouseDown={(e) => handleShapeMouseDown(e, item.id)}
                 onClick={(e) => handleShapeClick(e, item.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    if (!connectMode) { setSelectedItemId(item.id); setSelectedConnectorId(null); }
+                  }
+                }}
               >
                 <div
                   style={{

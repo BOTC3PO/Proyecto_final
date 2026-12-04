@@ -273,7 +273,7 @@ function BancoOrigenEditor({
             aria-selected={tab === key}
             className={`rounded px-2 py-0.5 text-[11px] ${
               tab === key
-                ? "bg-[var(--c-primary)] text-[var(--c-text-on-dark)]"
+                ? "bg-[var(--c-primary)] text-[var(--c-on-primary)]"
                 : "border border-[var(--c-border)] text-[var(--c-text-2,inherit)] hover:bg-[var(--c-hover)]"
             }`}
             onClick={() => setTab(key)}
@@ -804,7 +804,7 @@ function PlantillaInlineEditor({
         <div className="mt-2 flex items-center gap-2">
           <button
             type="button"
-            className="rounded bg-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-[var(--c-text-on-dark)] disabled:opacity-50"
+            className="rounded bg-[var(--c-primary)] px-3 py-1 text-xs font-semibold text-[var(--c-on-primary)] disabled:opacity-50"
             disabled={guardando || !dirty}
             onClick={() => void onGuardar()}
           >

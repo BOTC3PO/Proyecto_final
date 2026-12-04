@@ -130,7 +130,7 @@ export default function HijosProgreso() {
   const inputCls = "rounded-lg border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-text)] placeholder:text-[var(--c-muted)] px-3 py-2 text-sm focus:outline-none focus:border-[var(--c-primary)]";
 
   return (
-    <main className="flex-1 bg-[var(--c-bg)]">
+    <div className="page-main flex-1 bg-[var(--c-bg)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
         {/* Header + filtros */}
         <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-4 sm:p-6">
@@ -182,7 +182,7 @@ export default function HijosProgreso() {
                   }`}
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-[var(--c-primary)] text-white grid place-content-center font-bold text-sm select-none">
+                    <div className="w-12 h-12 rounded-full bg-[var(--c-primary)] text-[var(--c-on-primary)] grid place-content-center font-bold text-sm select-none">
                       {initials}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -218,7 +218,7 @@ export default function HijosProgreso() {
         {!loading && !error && current && (
           <section className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-4 sm:p-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-[var(--c-primary)] text-white grid place-content-center font-bold text-sm select-none">
+              <div className="w-14 h-14 rounded-full bg-[var(--c-primary)] text-[var(--c-on-primary)] grid place-content-center font-bold text-sm select-none">
                 {current.nombre.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
               </div>
               <div className="flex-1">
@@ -515,6 +515,6 @@ export default function HijosProgreso() {
           </section>
         )}
       </div>
-    </main>
+    </div>
   );
 }
